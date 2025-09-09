@@ -1,0 +1,159 @@
+/* Drag preview contained within parent */
+.drag-area .cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 50% !important;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3) !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  transform: scale(1.25) !important;
+  z-index: 10 !important; /* Stay within drag area stacking context */
+  position: absolute !important; /* Changed from fixed to absolute */
+  width: 48px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: grabbing !important;
+  transition: none !important;
+  pointer-events: none !important;
+  border: 2px solid rgba(255, 255, 255, 0.6) !important;
+  will-change: transform !important;
+}
+
+/* Ensure drag area has proper stacking context */
+.drag-area {
+  position: relative;
+  overflow: hidden; /* Prevent preview from escaping */
+  z-index: 1;
+}
+
+/* Ultra-smooth lightweight animations */
+.cdk-drag {
+  transition: transform 120ms ease-out;
+  will-change: transform;
+}
+
+.cdk-drag-animating {
+  transition: transform 180ms ease-out !important;
+}
+
+.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+  transition: transform 120ms ease-out !important;
+}
+
+/* Lightweight placeholder for better performance */
+.cdk-drag-placeholder {
+  opacity: 0.3 !important;
+  width: 48px;
+  height: 48px;
+  margin: 0 8px 12px 8px;
+  border: 1px dashed rgba(103, 126, 234, 0.5) !important;
+  border-radius: 50% !important;
+  background: rgba(103, 126, 234, 0.05) !important;
+  transition: opacity 150ms ease-out;
+  transform: scale(0.95);
+  will-change: opacity, transform;
+}
+
+/* Smooth hover effects for dragged items */
+.cdk-drop-list-dragging .sidebar-item:not(.cdk-drag-placeholder):not(.cdk-drag-disabled) {
+  transition: transform 120ms ease-out !important;
+  will-change: transform;
+}
+
+/* Subtle scale reduction for hovered items */
+.cdk-drop-list-dragging .sidebar-item.drag-hover {
+  transform: scale(0.9) !important;
+  opacity: 0.8;
+  transition: all 120ms ease-out;
+}
+
+/* Original dragged item becomes subtle during drag */
+.cdk-drag-disabled {
+  opacity: 0.4 !important;
+  transform: scale(0.8) !important;
+  transition: all 120ms ease-out !important;
+}
+
+/* Remove pulse animation for smoother experience */
+@keyframes pulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0; }
+}
+
+/* Enhanced drag handle */
+.cdk-drag {
+  touch-action: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Touch-friendly drag handle */
+.cdk-drag-handle {
+  cursor: grab;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cdk-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Prevent text selection during drag */
+.sidebar-container {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Global dragging state */
+body.sidebar-dragging {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+body.sidebar-dragging * {
+  cursor: grabbing !important;
+  pointer-events: none;
+}
+
+body.sidebar-dragging .cdk-drag-preview {
+  pointer-events: auto;
+}
+
+/* Lightweight hover animations - only when not dragging */
+.group:hover:not(.cdk-drag-disabled):not(.cdk-drop-list-dragging *) {
+  transform: scale(1.05);
+  transition: transform 100ms ease-out;
+}
+
+/* Mobile-specific improvements */
+@media (hover: none) and (pointer: coarse) {
+  .cdk-drag-handle {
+    opacity: 0.8;
+    width: 20px;
+    height: 20px;
+  }
+  
+  .group:hover {
+    transform: none;
+  }
+}
+
+/* Better visual feedback for mobile */
+.cdk-drag-handle {
+  transition: all 200ms ease;
+}
+
+.cdk-drag-handle:hover {
+  background: rgba(59, 130, 246, 0.8) !important;
+  transform: scale(1.1);
+}
+
+/* Ensure proper stacking */
+.cdk-drop-list {
+  min-height: 200px;
+}
