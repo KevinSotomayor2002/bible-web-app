@@ -1,0 +1,72 @@
+<div class="orthodox-scripture">
+  <div class="scripture-header">
+    <h1 class="page-title">Holy Scripture</h1>
+    <p class="page-subtitle">Septuagint (Brenton) & New Testament</p>
+  </div>
+
+  <div class="orthodox-divider"></div>
+
+  <div class="scripture-content">
+    <div class="scripture-sidebar">
+      <div class="book-categories">
+        <div class="category-section">
+          <h3 class="category-title">Old Testament</h3>
+          <div class="book-list">
+            <div class="book-item" *ngFor="let book of oldTestamentBooks">
+              <span class="book-name">{{ book.name }}</span>
+              <span class="book-chapters">{{ book.chapters }} ch.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="category-section">
+          <h3 class="category-title">New Testament</h3>
+          <div class="book-list">
+            <div class="book-item" *ngFor="let book of newTestamentBooks">
+              <span class="book-name">{{ book.name }}</span>
+              <span class="book-chapters">{{ book.chapters }} ch.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scripture-reader">
+      <div class="reader-header">
+        <div class="reader-controls">
+          <select class="book-select" [(ngModel)]="selectedBook">
+            <option value="">Select a Book</option>
+            <option *ngFor="let book of allBooks" [value]="book.id">{{ book.name }}</option>
+          </select>
+          <select class="chapter-select" [(ngModel)]="selectedChapter" [disabled]="!selectedBook">
+            <option value="">Chapter</option>
+            <option *ngFor="let ch of getChapters()" [value]="ch">{{ ch }}</option>
+          </select>
+        </div>
+        <div class="reader-actions">
+          <button class="action-btn">Search</button>
+          <button class="action-btn">Copy</button>
+        </div>
+      </div>
+
+      <div class="scripture-text" *ngIf="selectedBook && selectedChapter">
+        <div class="chapter-header">
+          <h2 class="chapter-title">{{ getBookName() }} {{ selectedChapter }}</h2>
+        </div>
+        
+        <div class="verses">
+          <div class="verse" *ngFor="let verse of currentVerses; let i = index">
+            <span class="verse-number">{{ i + 1 }}</span>
+            <span class="verse-text">{{ verse }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scripture-placeholder" *ngIf="!selectedBook || !selectedChapter">
+        <div class="placeholder-icon">📖</div>
+        <h3>Select a Book and Chapter</h3>
+        <p>Choose from the Septuagint Old Testament or New Testament to begin reading.</p>
+      </div>
+    </div>
+  </div>
+</div>

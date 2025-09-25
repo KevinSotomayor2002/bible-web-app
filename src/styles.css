@@ -1,5 +1,374 @@
+/* Core CSS required for Ionic components to work properly */
+@import "~@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import "~@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+
+/* Responsive utilities handled by Tailwind CSS */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* You can add global styles to this file, and also import other style files */
+
+/* ===============================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   =============================== */
+
+:root {
+  /* Container sizes */
+  --container-sm: 540px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1400px;
+
+  /* Spacing scale */
+  --spacing-xs: 0.25rem;  /* 4px */
+  --spacing-sm: 0.5rem;   /* 8px */
+  --spacing-md: 1rem;     /* 16px */
+  --spacing-lg: 1.5rem;   /* 24px */
+  --spacing-xl: 2rem;     /* 32px */
+  --spacing-2xl: 3rem;    /* 48px */
+  --spacing-3xl: 4rem;    /* 64px */
+
+  /* Border radius scale */
+  --radius-xs: 0.125rem;  /* 2px */
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.375rem;  /* 6px */
+  --radius-lg: 0.5rem;    /* 8px */
+  --radius-xl: 0.75rem;   /* 12px */
+  --radius-2xl: 1rem;     /* 16px */
+  --radius-3xl: 1.5rem;   /* 24px */
+  --radius-full: 9999px;
+
+  /* Shadow scale */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* Touch targets */
+  --touch-target-sm: 2.5rem;   /* 40px */
+  --touch-target-md: 3rem;     /* 48px */
+  --touch-target-lg: 3.5rem;   /* 56px */
+
+  /* Font sizes */
+  --font-size-xs: clamp(0.75rem, 2vw, 0.875rem);
+  --font-size-sm: clamp(0.875rem, 2.2vw, 1rem);
+  --font-size-base: clamp(1rem, 2.5vw, 1.125rem);
+  --font-size-lg: clamp(1.125rem, 2.8vw, 1.25rem);
+  --font-size-xl: clamp(1.25rem, 3vw, 1.5rem);
+  --font-size-2xl: clamp(1.5rem, 3.5vw, 2rem);
+  --font-size-3xl: clamp(2rem, 4vw, 2.5rem);
+  --font-size-4xl: clamp(2.5rem, 5vw, 3rem);
+
+  /* Line heights */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-loose: 1.8;
+
+  /* Smooth transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global smooth transitions */
+*, *::before, *::after {
+  transition: background-color var(--transition-normal),
+              border-color var(--transition-normal),
+              color var(--transition-normal),
+              opacity var(--transition-normal),
+              transform var(--transition-normal),
+              box-shadow var(--transition-normal);
+}
+
+/* ===============================
+   RESPONSIVE FOUNDATION STYLES
+   =============================== */
+
+/* Base responsive font size */
+html {
+  font-size: clamp(14px, 2.5vw, 18px);
+  line-height: var(--line-height-normal, 1.5);
+}
+
+/* Safe area support for all main containers */
+ion-content {
+  --padding-top: var(--safe-area-inset-top, 0);
+  --padding-bottom: var(--safe-area-inset-bottom, 0);
+  --padding-start: var(--safe-area-inset-left, 0);
+  --padding-end: var(--safe-area-inset-right, 0);
+}
+
+/* Responsive container base */
+.responsive-container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Fluid typography system */
+.fluid-text-xs { font-size: var(--font-size-xs); }
+.fluid-text-sm { font-size: var(--font-size-sm); }
+.fluid-text-base { font-size: var(--font-size-base); }
+.fluid-text-lg { font-size: var(--font-size-lg); }
+.fluid-text-xl { font-size: var(--font-size-xl); }
+.fluid-text-2xl { font-size: var(--font-size-2xl); }
+.fluid-text-3xl { font-size: var(--font-size-3xl); }
+.fluid-text-4xl { font-size: var(--font-size-4xl); }
+
+/* THEME VARIABLES - LIGHT MODE (Clean & Elegant) */
+:root,
+html.light,
+.light {
+  --bible-reader-bg: #ffffff;
+  --bible-reader-text: #000000;
+  --bible-reader-header-bg: rgba(255, 255, 255, 0.95);
+  --bible-reader-header-border: rgba(0, 0, 0, 0.08);
+  --bible-reader-modal-bg: #ffffff;
+  --bible-reader-verse-bg: #ffffff;
+  --bible-reader-verse-text: #000000;
+  --bible-reader-secondary-text: #4a5568;
+  --bible-reader-border: rgba(0, 0, 0, 0.08);
+  --bible-reader-hover-bg: rgba(0, 0, 0, 0.04);
+  --bible-reader-selected-bg: rgba(0, 0, 0, 0.12);
+  --bible-reader-nav-arrow-bg: rgba(0, 0, 0, 0.05);
+  --bible-reader-nav-arrow-bg-hover: rgba(0, 0, 0, 0.1);
+  --bible-reader-nav-arrow-border: rgba(0, 0, 0, 0.12);
+  --bible-reader-card-bg: rgba(255, 255, 255, 0.92);
+  --bible-reader-bottom-nav-bg: rgba(255, 255, 255, 0.98);
+  --bible-reader-bottom-nav-border: rgba(0, 0, 0, 0.06);
+  --bible-reader-bottom-nav-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12),
+                                    0 -2px 10px rgba(0, 0, 0, 0.08);
+  
+  /* Ionic theme integration */
+  --ion-color-primary: #111111;
+  --ion-color-primary-rgb: 17, 17, 17;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0d0d0d;
+  --ion-color-primary-tint: #1a1a1a;
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+  --ion-card-background: #ffffff;
+}
+
+/* THEME VARIABLES - DARK MODE (Black & Grey Elegance) */
+html.dark,
+.dark {
+  --bible-reader-bg: #000000;
+  --bible-reader-text: #ffffff;
+  --bible-reader-header-bg: rgba(0, 0, 0, 0.95);
+  --bible-reader-header-border: rgba(255, 255, 255, 0.12);
+  --bible-reader-modal-bg: #1a1a1a;
+  --bible-reader-verse-bg: #000000;
+  --bible-reader-verse-text: #ffffff;
+  --bible-reader-secondary-text: #a0a0a0;
+  --bible-reader-border: rgba(255, 255, 255, 0.12);
+  --bible-reader-hover-bg: rgba(255, 255, 255, 0.06);
+  --bible-reader-selected-bg: rgba(255, 255, 255, 0.18);
+  --bible-reader-nav-arrow-bg: rgba(255, 255, 255, 0.12);
+  --bible-reader-nav-arrow-bg-hover: rgba(255, 255, 255, 0.24);
+  --bible-reader-nav-arrow-border: rgba(255, 255, 255, 0.2);
+  --bible-reader-card-bg: rgba(24, 24, 24, 0.88);
+  --bible-reader-bottom-nav-bg: rgba(26, 26, 26, 0.98);
+  --bible-reader-bottom-nav-border: rgba(255, 255, 255, 0.12);
+  --bible-reader-bottom-nav-shadow: 0 -6px 20px rgba(0, 0, 0, 0.7),
+                                    0 -2px 10px rgba(0, 0, 0, 0.5);
+  
+  /* Ionic theme integration */
+  --ion-color-primary: #f5f5f5;
+  --ion-color-primary-rgb: 245, 245, 245;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #d4d4d4;
+  --ion-color-primary-tint: #ffffff;
+  --ion-background-color: #000000;
+  --ion-text-color: #ffffff;
+  --ion-card-background: #1a1a1a;
+}
+
+/* ELEGANT THEME SYSTEM - Working with Angular & Ionic */
+
+/* Global body and html styling */
+body, html {
+  background-color: var(--ion-background-color, var(--bible-reader-bg));
+  color: var(--ion-text-color, var(--bible-reader-text));
+}
+
+/* Ionic Integration - Light Mode */
+html.light {
+  /* Ionic CSS Variables */
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: #000000;
+  --ion-text-color-rgb: 0, 0, 0;
+  --ion-card-background: #ffffff;
+  --ion-item-background: #ffffff;
+  --ion-toolbar-background: #ffffff;
+  --ion-tab-bar-background: #ffffff;
+  --ion-searchbar-background: #ffffff;
+}
+
+/* Ionic Integration - Dark Mode */
+html.dark {
+  /* Ionic CSS Variables */
+  --ion-background-color: #000000;
+  --ion-background-color-rgb: 0, 0, 0;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+  --ion-card-background: #1a1a1a;
+  --ion-item-background: #1a1a1a;
+  --ion-toolbar-background: #000000;
+  --ion-tab-bar-background: #1a1a1a;
+  --ion-searchbar-background: #1a1a1a;
+}
+
+/* Global Angular Component Styling - Light Mode */
+html.light .app-container,
+html.light .main-content-wrapper,
+html.light .main-content,
+html.light .content-padding {
+  background-color: var(--bible-reader-bg);
+  color: var(--bible-reader-text);
+}
+
+/* Global Angular Component Styling - Dark Mode */
+html.dark .app-container,
+html.dark .main-content-wrapper,
+html.dark .main-content,
+html.dark .content-padding {
+  background-color: var(--bible-reader-bg);
+  color: var(--bible-reader-text);
+}
+
+/* Minimalist Font Stack - Clean, Cross-Platform Fonts */
+.minimalist-font {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Apply minimalist font to all elements except Orthodox section */
+* {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Preserve Orthodox page typography */
+.orthodox-app,
+.orthodox-app * {
+  font-family: 'Times New Roman', 'Georgia', 'serif' !important;
+}
+
+/* Override Ionic CSS to ensure scrolling works properly */
+html, body {
+  overflow: auto !important;
+  height: auto !important;
+  position: static !important;
+}
+
+ion-app {
+  overflow: auto !important;
+  height: auto !important;
+  position: static !important;
+}
+
+/* Ensure content areas can scroll */
+.ion-page {
+  overflow: auto !important;
+}
+
+/* Reset any scroll locks */
+body.scroll-lock {
+  overflow: auto !important;
+}
+
+/* Smooth fade-in animation for floating logo */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Orthodox Byzantine Theme Colors - Scoped to Orthodox Section */
+.orthodox-app {
+  /* Light Mode Colors */
+  --orthodox-deep-blue: #1c1c1c;
+  --orthodox-imperial-purple: #2a2a2a;
+  --orthodox-byzantine-gold: #c8c8c8;
+  --orthodox-parchment: #f3f3f3;
+  --orthodox-deep-red: #353535;
+  --orthodox-off-white: #f8f8f8;
+  --orthodox-text-primary: #111111;
+  --orthodox-text-secondary: #333333;
+  --orthodox-text-meta: #666666;
+  --orthodox-card-bg: #ffffff;
+  --orthodox-border-color: rgba(200, 200, 200, 0.35);
+}
+
+/* Orthodox Byzantine Theme Colors - Dark Mode */
+.dark .orthodox-app {
+  --orthodox-deep-blue: #181818;
+  --orthodox-imperial-purple: #262626;
+  --orthodox-byzantine-gold: #bcbcbc;
+  --orthodox-parchment: #1f1f1f;
+  --orthodox-deep-red: #2e2e2e;
+  --orthodox-off-white: #dcdcdc;
+  --orthodox-text-primary: #f0f0f0;
+  --orthodox-text-secondary: #c6c6c6;
+  --orthodox-text-meta: #a5a5a5;
+  --orthodox-card-bg: #2a2a2a;
+  --orthodox-border-color: rgba(188, 188, 188, 0.4);
+}
+
+/* Orthodox Greek Ornamental Divider */
+.orthodox-divider {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--orthodox-byzantine-gold) 20%,
+    var(--orthodox-byzantine-gold) 80%,
+    transparent
+  );
+  margin: 2rem 0;
+  position: relative;
+}
+
+.orthodox-divider::before {
+  content: '☩';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--orthodox-parchment);
+  color: var(--orthodox-byzantine-gold);
+  padding: 0 1rem;
+  font-size: 1.2rem;
+}

@@ -1,1 +1,34 @@
-/* Home page specific styles */
+/* Home page refinements */
+
+.home-card {
+  background: var(--surface-base, #ffffff);
+  border: 1px solid var(--border-weak, rgba(0, 0, 0, 0.12));
+  box-shadow: var(--shadow-soft, 0 22px 40px rgba(0, 0, 0, 0.08));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hard, 0 30px 48px rgba(0, 0, 0, 0.12));
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.home-card ion-icon {
+  transition: transform 0.3s ease;
+}
+
+.home-card:hover ion-icon {
+  transform: scale(1.08);
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-1px);
+}
+
+:host-context(.dark) .home-card {
+  background: var(--surface-base, rgba(18, 18, 18, 0.95));
+}

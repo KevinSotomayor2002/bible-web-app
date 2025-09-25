@@ -1,4 +1,363 @@
-/* Widget page specific styles */
+/* Modern Widget Studio Styles */
+
+/* Card backgrounds - modern app store style */
+.widget-card {
+  background-color: var(--bible-reader-bg) !important;
+  border: 1px solid var(--bible-reader-border);
+  box-shadow: 0 4px 6px var(--bible-reader-border);
+  transition: all 0.3s ease;
+}
+
+.widget-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--bible-reader-border);
+}
+
+/* Modern typography */
+.font-black {
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+/* Verse item modern styling */
+.verse-item {
+  transition: all 0.2s ease;
+  background-color: var(--bible-reader-bg) !important;
+}
+
+.verse-item:hover {
+  background-color: var(--bible-reader-hover-bg) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--bible-reader-border);
+}
+
+/* Clickable elements use theme variables */
+.verse-item.selected,
+.typography-item.selected,
+[class*="bg-gray-100"],
+[class*="dark:bg-gray-700"] {
+  background-color: var(--bible-reader-selected-bg) !important;
+}
+
+/* Custom hover styles for typography section */
+.typography-item {
+  transition: background-color 0.2s ease;
+}
+
+.typography-item:hover {
+  background-color: var(--bible-reader-hover-bg) !important;
+}
+
+/* Fix gradient classes for monochrome palette */
+.bg-gray-100.dark\:bg-gray-700 {
+  background-color: #f3f4f6 !important;
+}
+
+:host-context(.dark) .bg-gray-100.dark\:bg-gray-700 {
+  background-color: #4d4d4d !important;
+}
+
+/* Typography item selected states */
+.typography-item.bg-gray-100 {
+  background-color: #f3f4f6 !important;
+}
+
+:host-context(.dark) .typography-item.bg-gray-100 {
+  background-color: #4d4d4d !important;
+}
+
+:host-context(.dark) .typography-item[class*="dark:bg-gray-700"] {
+  background-color: #4d4d4d !important;
+}
+
+/* Force only approved gray colors - no other grays allowed */
+:host-context(.dark) [class*="dark:bg-gray-700"],
+:host-context(.dark) [class*="bg-gray-700"],
+:host-context(.dark) .bg-gray-100,
+:host-context(.dark) .dark\:bg-gray-700,
+:host-context(.dark) .bg-gray-800,
+:host-context(.dark) .bg-gray-600,
+:host-context(.dark) .bg-gray-500 {
+  background-color: #2a2a2a !important;
+}
+
+/* Card backgrounds only use #2a2a2a */
+:host-context(.dark) .widget-card,
+:host-context(.dark) .ios-card {
+  background-color: #2a2a2a !important;
+}
+
+/* Remove all other gray backgrounds in dark mode */
+:host-context(.dark) .bg-gray-50,
+:host-context(.dark) .bg-gray-200,
+:host-context(.dark) .bg-gray-300,
+:host-context(.dark) .bg-gray-400 {
+  background-color: #2a2a2a !important;
+}
+
+/* Verse item styles - using only approved grays */
+.verse-item {
+  transition: background-color 0.2s ease;
+  background-color: #ffffff !important;
+}
+
+:host-context(.dark) .verse-item {
+  background-color: #2a2a2a !important;
+}
+
+.verse-item:hover {
+  background-color: #f3f4f6 !important;
+}
+
+:host-context(.dark) .verse-item:hover {
+  background-color: #404040 !important;
+}
+
+/* Verse item selected states - using only approved grays */
+.verse-item.selected {
+  background-color: #e5e7eb !important;
+}
+
+:host-context(.dark) .verse-item.selected {
+  background-color: #2a2a2a !important;
+}
+
+/* Mobile-first iOS/Android styling */
+
+/* Custom background text visibility fix */
+.custom-bg-text {
+  color: #374151 !important;
+  font-weight: 500;
+}
+
+:host-context(.dark) .custom-bg-text {
+  color: #ffffff !important;
+}
+
+/* Modern rounded file input - using only approved grays */
+.file-input {
+  border-radius: 12px !important;
+  border: 2px solid #e5e7eb;
+  background-color: #ffffff;
+  padding: 12px;
+  transition: all 0.2s ease;
+}
+
+:host-context(.dark) .file-input {
+  border-color: #4d4d4d;
+  background-color: #4d4d4d;
+  color: #ffffff;
+}
+
+.file-input:focus {
+  border-color: #333333;
+  box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1);
+}
+
+/* Modern circular checkboxes */
+.modern-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  background-color: #ffffff;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 2px;
+}
+
+:host-context(.dark) .modern-checkbox {
+  border-color: #6b7280;
+  background-color: #374151;
+}
+
+.modern-checkbox:checked {
+  background-color: #333333;
+  border-color: #333333;
+}
+
+.modern-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.modern-checkbox:hover {
+  border-color: #333333;
+  transform: scale(1.05);
+}
+
+/* Mobile-optimized spacing and touch targets */
+.mobile-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* iOS-style cards */
+.ios-card {
+  border-radius: 16px !important;
+  background-color: #ffffff;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  border: none !important;
+}
+
+:host-context(.dark) .ios-card {
+  background-color: #4d4d4d !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Simple Apple-style toggle switch */
+.apple-toggle {
+  width: 48px !important;
+  height: 28px !important;
+  border-radius: 14px !important;
+  background-color: #e5e7eb;
+  position: relative;
+  transition: background-color 0.2s ease;
+  padding: 2px;
+  border: none;
+  outline: none;
+}
+
+:host-context(.dark) .apple-toggle {
+  background-color: #4b5563;
+}
+
+.apple-toggle.active {
+  background-color: #333333 !important;
+}
+
+.apple-toggle .toggle-handle {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
+
+.apple-toggle.active .toggle-handle {
+  transform: translateX(20px);
+}
+
+/* Mobile-optimized text inputs - using only approved grays */
+.mobile-input {
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  font-size: 16px !important; /* Prevents zoom on iOS */
+  border: 2px solid #e5e7eb;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+:host-context(.dark) .mobile-input {
+  border-color: #4d4d4d;
+  background-color: #4d4d4d;
+  color: #ffffff;
+}
+
+.mobile-input:focus {
+  border-color: #333333;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1);
+}
+
+:host-context(.dark) .mobile-input:focus {
+  background-color: #333333;
+  box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.2);
+}
+
+/* Mobile-optimized buttons */
+.mobile-button {
+  border-radius: 12px !important;
+  padding: 12px 24px !important;
+  font-weight: 600;
+  font-size: 16px;
+  min-height: 44px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-button:active {
+  transform: scale(0.98);
+}
+
+/* Haptic feedback simulation */
+.haptic-light:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+/* Mobile scrolling improvements */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Remove webkit input styling on mobile - using only approved grays */
+input[type="file"]::-webkit-file-upload-button {
+  border-radius: 8px;
+  border: none;
+  background-color: #333333;
+  color: #ffffff;
+  padding: 8px 16px;
+  margin-right: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:host-context(.dark) input[type="file"]::-webkit-file-upload-button {
+  background-color: #333333;
+}
+
+/* Range slider mobile styling - using only approved grays */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e7eb;
+  outline: none;
+}
+
+:host-context(.dark) input[type="range"] {
+  background: #4d4d4d;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: #333333;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: #333333;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
 
 /* Ensure gradients display properly */
 .bg-gradient-to-br {
@@ -6,18 +365,29 @@
 }
 
 /* Custom gradient definitions for better compatibility */
-.from-blue-400 {
-  --tw-gradient-from: #60a5fa;
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(96, 165, 250, 0));
-}
+.from-gray-200 { --tw-gradient-from: #e5e7eb; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(229, 231, 235, 0)); }
+.from-gray-300 { --tw-gradient-from: #d1d5db; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(209, 213, 219, 0)); }
+.from-gray-400 { --tw-gradient-from: #9ca3af; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(156, 163, 175, 0)); }
+.from-gray-500 { --tw-gradient-from: #6b7280; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(107, 114, 128, 0)); }
+.from-gray-600 { --tw-gradient-from: #4b5563; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(75, 85, 99, 0)); }
+.from-gray-700 { --tw-gradient-from: #374151; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(55, 65, 81, 0)); }
+.from-gray-800 { --tw-gradient-from: #1f2937; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(31, 41, 55, 0)); }
 
-.via-cyan-500 {
-  --tw-gradient-stops: var(--tw-gradient-from), #06b6d4, var(--tw-gradient-to, rgba(6, 182, 212, 0));
-}
+.via-gray-300 { --tw-gradient-stops: var(--tw-gradient-from), #d1d5db, var(--tw-gradient-to, rgba(209, 213, 219, 0)); }
+.via-gray-400 { --tw-gradient-stops: var(--tw-gradient-from), #9ca3af, var(--tw-gradient-to, rgba(156, 163, 175, 0)); }
+.via-gray-500 { --tw-gradient-stops: var(--tw-gradient-from), #6b7280, var(--tw-gradient-to, rgba(107, 114, 128, 0)); }
+.via-gray-600 { --tw-gradient-stops: var(--tw-gradient-from), #4b5563, var(--tw-gradient-to, rgba(75, 85, 99, 0)); }
+.via-gray-700 { --tw-gradient-stops: var(--tw-gradient-from), #374151, var(--tw-gradient-to, rgba(55, 65, 81, 0)); }
+.via-gray-900 { --tw-gradient-stops: var(--tw-gradient-from), #111827, var(--tw-gradient-to, rgba(17, 24, 39, 0)); }
 
-.to-teal-600 {
-  --tw-gradient-to: #0d9488;
-}
+.to-gray-300 { --tw-gradient-to: #d1d5db; }
+.to-gray-400 { --tw-gradient-to: #9ca3af; }
+.to-gray-500 { --tw-gradient-to: #6b7280; }
+.to-gray-600 { --tw-gradient-to: #4b5563; }
+.to-gray-700 { --tw-gradient-to: #374151; }
+.to-gray-800 { --tw-gradient-to: #1f2937; }
+.to-gray-900 { --tw-gradient-to: #111827; }
+.to-black { --tw-gradient-to: #000000; }
 
 /* Enhanced widget preview */
 .widget-preview {
@@ -70,4 +440,107 @@
 .widget-theme-black {
   background-color: #000000 !important;
   background-image: none !important;
+}
+
+/* Ionic mobile enhancements */
+.gradient-button {
+  --background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  --background-activated: linear-gradient(45deg, #5a67d8 0%, #6b4695 100%);
+  --background-hover: linear-gradient(45deg, #5a67d8 0%, #6b4695 100%);
+  --border-radius: 12px;
+  --box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+  margin: 16px 0;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Enhanced mobile touch feedback */
+ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 56px;
+}
+
+ion-card {
+  --border-radius: 16px;
+  --background: var(--ion-color-light, #f8f9fa);
+  margin: 16px 0;
+}
+
+ion-card-header {
+  --color: var(--ion-color-dark, #1a1a1a);
+}
+
+ion-button {
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --height: 44px;
+}
+
+/* Mobile-optimized spacing */
+.ion-padding {
+  --ion-padding-start: 20px;
+  --ion-padding-end: 20px;
+  --ion-padding-top: 20px;
+  --ion-padding-bottom: 20px;
+}
+
+/* Better mobile card shadows */
+ion-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+ion-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile-first responsive typography */
+ion-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  ion-title {
+    font-size: 2rem;
+  }
+}
+
+/* Touch-friendly interactive elements */
+ion-toggle {
+  --handle-width: 26px;
+  --handle-height: 26px;
+  --track-width: 50px;
+  --track-height: 30px;
+}
+
+ion-datetime {
+  --background: transparent;
+  --color: var(--ion-color-primary);
+}
+
+ion-select {
+  --placeholder-color: var(--ion-color-medium);
+  --color: var(--ion-color-dark);
+}
+
+/* Smooth animations for mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+ion-item {
+  transition: background-color 0.2s ease;
+}
+
+ion-item:hover {
+  --background: rgba(var(--ion-color-primary-rgb), 0.04);
+}
+
+/* Better mobile scrolling */
+ion-content {
+  --padding-bottom: 80px;
 }

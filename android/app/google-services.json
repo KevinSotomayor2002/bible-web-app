@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1078462136012",
+    "project_id": "verseflow-55d5b",
+    "storage_bucket": "verseflow-55d5b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1078462136012:android:0e5c30dbdecc6c516f0c69",
+        "android_client_info": {
+          "package_name": "com.verseflow.bible"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDx1tFlsuOcZhUU3j13cbkpxLTYOJXUr7g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

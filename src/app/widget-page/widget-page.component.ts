@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { ThemeService } from '../services/theme.service';
+import { ThemeService } from '../core/services/theme.service';
 import { PwaService } from '../services/pwa.service';
 
 @Component({
@@ -35,14 +35,14 @@ export class WidgetPageComponent implements OnInit, OnDestroy {
   ];
 
   widgetThemes = [
-    { id: 'gradient-ocean', name: 'Ocean Depths', preview: 'from-blue-400 via-cyan-500 to-teal-600', type: 'gradient' },
-    { id: 'gradient-sunset', name: 'Golden Sunset', preview: 'from-yellow-400 via-orange-500 to-red-500', type: 'gradient' },
-    { id: 'gradient-forest', name: 'Deep Forest', preview: 'from-green-400 via-emerald-500 to-teal-600', type: 'gradient' },
-    { id: 'gradient-royal', name: 'Royal Purple', preview: 'from-purple-400 via-pink-500 to-red-500', type: 'gradient' },
-    { id: 'gradient-cosmic', name: 'Cosmic Dreams', preview: 'from-indigo-500 via-purple-600 to-pink-600', type: 'gradient' },
-    { id: 'gradient-fire', name: 'Fire & Ice', preview: 'from-red-400 via-pink-500 to-purple-600', type: 'gradient' },
-    { id: 'gradient-mint', name: 'Fresh Mint', preview: 'from-teal-300 via-green-400 to-blue-500', type: 'gradient' },
-    { id: 'gradient-midnight', name: 'Midnight Blue', preview: 'from-gray-800 via-blue-900 to-black', type: 'gradient' },
+    { id: 'gradient-ocean', name: 'Velvet Night', preview: 'from-gray-600 via-gray-700 to-gray-900', type: 'gradient' },
+    { id: 'gradient-sunset', name: 'Soft Dawn', preview: 'from-gray-200 via-gray-300 to-gray-400', type: 'gradient' },
+    { id: 'gradient-forest', name: 'Quiet Grove', preview: 'from-gray-500 via-gray-600 to-gray-700', type: 'gradient' },
+    { id: 'gradient-royal', name: 'Slate Bloom', preview: 'from-gray-400 via-gray-500 to-gray-600', type: 'gradient' },
+    { id: 'gradient-cosmic', name: 'Moonlit Sky', preview: 'from-gray-700 via-gray-600 to-gray-800', type: 'gradient' },
+    { id: 'gradient-fire', name: 'Warm Ember', preview: 'from-gray-300 via-gray-400 to-gray-500', type: 'gradient' },
+    { id: 'gradient-mint', name: 'Silver Mist', preview: 'from-gray-500 via-gray-400 to-gray-300', type: 'gradient' },
+    { id: 'gradient-midnight', name: 'Deep Charcoal', preview: 'from-gray-800 via-gray-900 to-black', type: 'gradient' },
     { id: 'solid-white', name: 'Clean White', preview: 'widget-theme-white', type: 'solid' },
     { id: 'solid-black', name: 'Pure Black', preview: 'widget-theme-black', type: 'solid' }
   ];
@@ -143,7 +143,7 @@ export class WidgetPageComponent implements OnInit, OnDestroy {
 
   getThemeClasses(themeId: string): string {
     const theme = this.widgetThemes.find(t => t.id === themeId);
-    if (!theme) return 'bg-gradient-to-br from-blue-400 via-cyan-500 to-teal-600';
+    if (!theme) return 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-900';
     
     if (theme.type === 'solid') {
       return theme.preview;
@@ -213,24 +213,13 @@ export class WidgetPageComponent implements OnInit, OnDestroy {
     
     if (!this.enableAutoRotation || this.selectedVerses.length < 2) return;
     
-    const checkAndRotate = () => {
-      const now = new Date();
-      const currentTime = now.getHours() + ':' + now.getMinutes().toString().padStart(2, '0');
-      
-      // Check if we're within rotation time window
-      if (currentTime >= this.rotationStartTime && currentTime <= this.rotationEndTime) {
-        this.rotateToNextVerse();
-      }
-    };
-    
-    // Check immediately
-    checkAndRotate();
-    
-    // Set timer for the specified interval
+    // Set timer for the specified interval - no time window restrictions
     const intervalMs = this.rotationInterval * 60 * 60 * 1000; // Convert hours to milliseconds
-    this.rotationTimer = setInterval(checkAndRotate, intervalMs);
+    this.rotationTimer = setInterval(() => {
+      this.rotateToNextVerse();
+    }, intervalMs);
     
-    console.log(`Verse rotation started: every ${this.rotationInterval} hour(s) between ${this.rotationStartTime}-${this.rotationEndTime}`);
+    console.log(`Verse rotation started: every ${this.rotationInterval} hour(s)`);
   }
 
   private stopRotationTimer(): void {
@@ -253,8 +242,6 @@ export class WidgetPageComponent implements OnInit, OnDestroy {
     const settings = {
       enableAutoRotation: this.enableAutoRotation,
       selectedVerses: this.selectedVerses,
-      rotationStartTime: this.rotationStartTime,
-      rotationEndTime: this.rotationEndTime,
       rotationInterval: this.rotationInterval,
       currentVerseIndex: this.currentVerseIndex
     };
@@ -267,8 +254,6 @@ export class WidgetPageComponent implements OnInit, OnDestroy {
       const settings = JSON.parse(savedSettings);
       this.enableAutoRotation = settings.enableAutoRotation || false;
       this.selectedVerses = settings.selectedVerses || [];
-      this.rotationStartTime = settings.rotationStartTime || '06:00';
-      this.rotationEndTime = settings.rotationEndTime || '22:00';
       this.rotationInterval = settings.rotationInterval || 1;
       this.currentVerseIndex = settings.currentVerseIndex || 0;
       

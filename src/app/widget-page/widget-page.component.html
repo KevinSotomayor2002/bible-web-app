@@ -1,310 +1,288 @@
-<div class="max-w-4xl mx-auto p-6">
-  <!-- Header with theme toggle -->
-  <div class="flex justify-between items-center mb-8">
-    <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">Create Bible Widget</h1>
-    <div class="flex gap-2">
-      <button 
-        *ngIf="showInstallPrompt"
-        (click)="installApp()"
-        class="px-4 py-2 rounded-lg bg-green-500 text-white hover:bg-green-600 transition-colors flex items-center gap-2">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-        </svg>
-        Install App
-      </button>
-      <button 
-        (click)="toggleTheme()"
-        class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
-        Toggle Theme
-      </button>
+<!-- Modern Widget Creator -->
+<div class="min-h-screen">
+  
+  <!-- Header Section -->
+  <section class="px-6 py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto text-center">
+      <h1 class="text-3xl lg:text-5xl xl:text-6xl font-black text-black dark:text-white mb-4 leading-tight">
+        Widget <span class="text-gray-500 dark:text-gray-400">Studio</span>
+      </h1>
+      <p class="text-lg lg:text-xl text-black dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+        Design beautiful, customizable widgets with your favorite verses. Make inspiration part of your daily routine.
+      </p>
     </div>
-  </div>
+  </section>
 
-  <!-- Widget Preview -->
-  <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
-    <h2 class="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Widget Preview</h2>
-    
-    <!-- Mobile-style widget preview -->
-    <div class="flex justify-center">
-      <div class="w-80 h-40 rounded-2xl shadow-2xl overflow-hidden transform hover:scale-105 transition-transform">
-        <div 
-          [ngClass]="backgroundImage ? '' : getThemeClasses(selectedTheme)" 
-          [ngStyle]="getWidgetStyle()"
-          class="w-full h-full p-6 flex items-center justify-center relative">
-          <div class="text-center z-10">
-            <p [class]="getFontClasses(selectedFont) + ' ' + getFontColorClasses(selectedFontColor)" class="text-sm leading-relaxed drop-shadow-lg">
-              {{ selectedVerse || 'Select a verse to preview your widget' }}
-            </p>
+  <!-- Main Content -->
+  <section class="px-6 pb-20">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Left Column: Verse & Settings -->
+        <div class="space-y-6">
+      
+          <!-- Verse Selection -->
+          <div class="widget-card rounded-3xl p-6 lg:p-8">
+            <div class="flex items-center mb-6">
+              <div class="w-12 h-12 flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-black dark:text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M21 4H3c-1.1 0-2 .9-2 2v13c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM3 19V6h18v13H3z"/>
+                  <path d="M15 8H9c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1z"/>
+                </svg>
+              </div>
+              <h2 class="text-xl lg:text-2xl font-bold text-black dark:text-white">Select Verse</h2>
+            </div>
+            <div class="space-y-3 max-h-80 overflow-y-auto mobile-scroll">
+              <div *ngFor="let verse of favoriteVerses; let i = index" 
+                   class="verse-item p-4 rounded-xl border-2 cursor-pointer transition-all duration-200"
+                   [class.border-black]="selectedVerse === verse"
+                   [class.dark:border-gray-400]="selectedVerse === verse"
+                   [class.bg-gray-50]="selectedVerse === verse"
+                   [class.dark:bg-gray-700]="selectedVerse === verse"
+                   [class.border-gray-200]="selectedVerse !== verse"
+                   [class.dark:border-gray-600]="selectedVerse !== verse"
+                   (click)="selectVerse(verse)">
+                <p class="text-sm text-black dark:text-white leading-relaxed">
+                  {{verse.length > 120 ? verse.substring(0, 120) + '...' : verse}}
+                </p>
+              </div>
+            </div>
           </div>
-          <!-- VF logo in corner -->
-          <div class="absolute top-3 right-3 w-6 h-6 rounded-full bg-white bg-opacity-20 flex items-center justify-center">
-            <span class="text-white text-xs font-bold drop-shadow">VF</span>
+
+      <!-- Auto-Rotation Settings -->
+      <div class="widget-card rounded-xl p-4 sm:p-6 shadow-xl border">
+        <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-3 sm:mb-4">🔄 Auto-Rotation</h2>
+        
+        <!-- Enable Auto-Rotation Toggle -->
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+          <label class="text-xs sm:text-sm font-medium text-gray-700 dark:text-white">Enable Auto-Rotation</label>
+          <button 
+            class="apple-toggle"
+            [class.active]="enableAutoRotation"
+            (click)="enableAutoRotation = !enableAutoRotation; toggleAutoRotation()">
+            <span class="toggle-handle"></span>
+          </button>
+        </div>
+
+        <!-- Rotation Settings (shown when enabled) -->
+        <div *ngIf="enableAutoRotation" class="space-y-4">
+          <!-- Verse Selection for Rotation -->
+          <div>
+            <label class="text-sm font-medium text-gray-700 dark:text-white mb-2 block">Select Verses for Rotation:</label>
+            <div class="space-y-2 max-h-32 overflow-y-auto">
+              <div *ngFor="let verse of favoriteVerses" class="flex items-start space-x-2">
+                <input 
+                  type="checkbox" 
+                  [checked]="selectedVerses.includes(verse)"
+                  (change)="toggleVerseSelection(verse)"
+                  class="modern-checkbox haptic-light">
+                <label class="text-xs text-gray-600 dark:text-white line-clamp-2 cursor-pointer flex-1" 
+                       (click)="toggleVerseSelection(verse)">
+                  {{verse.substring(0, 100)}}...
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interval Setting -->
+          <div>
+            <label class="text-sm font-medium text-gray-700 dark:text-white block mb-1">Change verse every (hours)</label>
+            <input 
+              type="number" 
+              min="1" 
+              max="24" 
+              [(ngModel)]="rotationInterval"
+              placeholder="2"
+              class="mobile-input w-full text-sm">
+            <p class="text-xs text-gray-500 dark:text-white mt-1">Example: Enter "2" to change verse every 2 hours</p>
           </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Customization Options -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-    
-    <!-- Background Options -->
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
-      <h2 class="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Background</h2>
+    </div>
+
+    <!-- Middle Column: Styling Options -->
+    <div class="space-y-4 sm:space-y-6 lg:col-span-1">
       
-      <!-- Custom Image Upload -->
-      <div class="mb-6">
-        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Custom Background Image
-        </label>
-        <div class="flex items-center gap-4">
-          <input 
-            type="file" 
-            accept="image/*" 
-            (change)="onBackgroundImageChange($event)"
-            class="hidden" 
-            #fileInput>
-          <button 
-            (click)="fileInput.click()"
-            class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center gap-2">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
-              <polyline points="14,2 14,8 20,8"/>
+      <!-- Theme Selection -->
+      <div class="widget-card rounded-xl p-4 sm:p-6 shadow-xl border">
+        <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-3 sm:mb-4">🎨 Background Themes</h2>
+        <div class="grid grid-cols-2 gap-2 sm:gap-4">
+          <div *ngFor="let theme of widgetThemes" 
+               class="relative h-16 sm:h-20 lg:h-24 rounded-lg sm:rounded-xl cursor-pointer border-2 sm:border-3 transition-all hover:scale-105 shadow-md"
+               [class.border-gray-900]="selectedTheme === theme.id"
+               [class.border-gray-300]="selectedTheme !== theme.id"
+               [class.dark:border-gray-500]="selectedTheme !== theme.id"
+               [class.ring-2]="selectedTheme === theme.id"
+               [class.ring-gray-600]="selectedTheme === theme.id"
+               [ngClass]="getThemeClasses(theme.id)"
+               (click)="selectTheme(theme.id)">
+            <div class="absolute inset-0 flex items-end justify-center p-1 sm:p-2">
+              <span class="text-white font-medium sm:font-semibold text-xs sm:text-xs text-center px-1 sm:px-2 py-0.5 sm:py-1 bg-black bg-opacity-60 rounded backdrop-blur-sm">{{theme.name}}</span>
+            </div>
+            <div *ngIf="selectedTheme === theme.id" class="absolute top-2 right-2">
+              <div class="w-6 h-6 bg-gray-900 dark:bg-white rounded-full flex items-center justify-center shadow-lg">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Custom Background Upload -->
+        <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-600">
+          <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">📸 Custom Background</h3>
+          
+          <!-- File Upload -->
+          <div class="mb-4">
+            <input 
+              type="file" 
+              accept="image/*" 
+              (change)="onBackgroundImageChange($event)"
+              class="file-input w-full text-sm">
+          </div>
+
+          <!-- Background Preview (if uploaded) -->
+          <div *ngIf="backgroundImage" class="space-y-3">
+            <div class="relative h-20 rounded-lg border-2 border-dashed border-gray-400 dark:border-gray-600 bg-cover bg-center bg-no-repeat shadow-inner" 
+                 [style.background-image]="'url(' + backgroundImage + ')'">
+              <div class="absolute inset-0 bg-black rounded-lg" [style.opacity]="backgroundOverlay"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="text-white text-xs font-medium">Preview with {{(backgroundOverlay * 100) | number:'1.0-0'}}% overlay</span>
+              </div>
+            </div>
+            
+            <!-- Overlay Control -->
+            <div>
+              <label class="text-sm font-medium text-gray-700 dark:text-white block mb-1">
+                Background Overlay: {{(backgroundOverlay * 100) | number:'1.0-0'}}%
+              </label>
+              <input 
+                type="range" 
+                min="0" 
+                max="1" 
+                step="0.1" 
+                [value]="backgroundOverlay"
+                (input)="updateOverlay(+$event.target.value)"
+                class="w-full cursor-pointer">
+            </div>
+            
+            <!-- Remove Background Button -->
+            <button 
+              (click)="removeBackgroundImage()"
+              class="mobile-button w-full bg-red-500 text-white text-sm hover:bg-red-600 haptic-light">
+              Remove Custom Background
+            </button>
+          </div>
+          
+          <!-- Upload Instructions (when no image) -->
+          <div *ngIf="!backgroundImage" class="text-center p-4 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg shadow-inner bg-gray-50 dark:bg-gray-750">
+            <svg class="mx-auto h-8 w-8 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 48 48">
+              <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Upload Image
-          </button>
-          <button 
-            *ngIf="backgroundImage"
-            (click)="removeBackgroundImage()"
-            class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">
-            Remove
-          </button>
-        </div>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-          Upload from your device's photos (JPG, PNG, etc.)
-        </p>
-      </div>
-
-      <!-- Overlay Slider (only show when image is uploaded) -->
-      <div *ngIf="backgroundImage" class="mb-6">
-        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Text Readability Overlay
-        </label>
-        <input 
-          type="range" 
-          min="0" 
-          max="0.8" 
-          step="0.1"
-          [value]="backgroundOverlay"
-          (input)="updateOverlay(+($any($event.target).value))"
-          class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
-        <div class="flex justify-between text-xs text-gray-500 mt-1">
-          <span>Transparent</span>
-          <span>Dark Overlay</span>
-        </div>
-      </div>
-
-      <!-- Gradient Themes -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-          Gradient Themes
-        </label>
-        <div class="grid grid-cols-2 gap-4">
-          <div 
-            *ngFor="let theme of widgetThemes"
-            (click)="selectTheme(theme.id)"
-            class="cursor-pointer transition-all duration-300 transform hover:scale-105 rounded-xl p-3"
-            [class.bg-blue-50]="selectedTheme === theme.id && !backgroundImage"
-            [class.dark:bg-blue-900]="selectedTheme === theme.id && !backgroundImage"
-            [class.ring-3]="selectedTheme === theme.id && !backgroundImage"
-            [class.ring-blue-500]="selectedTheme === theme.id && !backgroundImage"
-            [class.shadow-lg]="selectedTheme === theme.id && !backgroundImage">
-            <div 
-              class="h-20 rounded-xl mb-3 flex items-center justify-center shadow-lg transition-all duration-300 hover:shadow-xl"
-              [ngClass]="theme.type === 'solid' ? theme.preview : 'bg-gradient-to-br ' + theme.preview">
-              <span [class]="theme.id === 'solid-white' ? 'text-gray-800' : 'text-white'" class="text-sm font-bold drop-shadow-lg">VF</span>
-            </div>
-            <p class="text-center text-xs font-semibold text-gray-700 dark:text-gray-300 transition-colors duration-300">{{ theme.name }}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Font Options -->
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
-      <h2 class="text-xl font-semibold mb-6 text-gray-900 dark:text-gray-100">Typography</h2>
-      
-      <!-- Font Style Selection -->
-      <div class="mb-6">
-        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-          Font Style
-        </label>
-        <div class="space-y-3">
-          <div 
-            *ngFor="let font of fontOptions"
-            (click)="selectFont(font.id)"
-            class="cursor-pointer p-4 border-2 rounded-lg transition-all duration-300"
-            [class.border-blue-500]="selectedFont === font.id"
-            [class.bg-blue-50]="selectedFont === font.id"
-            [class.dark:bg-blue-900]="selectedFont === font.id"
-            [class.border-gray-300]="selectedFont !== font.id"
-            [class.dark:border-gray-600]="selectedFont !== font.id"
-            [class.hover:border-blue-300]="selectedFont !== font.id"
-            [class.dark:hover:border-blue-500]="selectedFont !== font.id">
-            <div class="flex items-center justify-between">
-              <span class="font-medium text-gray-700 dark:text-gray-300">{{ font.name }}</span>
-              <span [class]="font.class" class="text-gray-600 dark:text-gray-400 text-sm">
-                Sample Text
-              </span>
-            </div>
+            <p class="custom-bg-text text-sm">Upload your own background image</p>
+            <p class="custom-bg-text text-xs mt-1">JPG, PNG, or GIF up to 10MB</p>
           </div>
         </div>
       </div>
 
-      <!-- Font Color Selection -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-          Text Color
-        </label>
-        <div class="flex gap-4">
-          <div 
-            *ngFor="let color of fontColorOptions"
-            (click)="selectFontColor(color.id)"
-            class="cursor-pointer p-4 border-2 rounded-lg transition-all duration-300 flex-1"
-            [class.border-blue-500]="selectedFontColor === color.id"
-            [class.bg-blue-50]="selectedFontColor === color.id"
-            [class.dark:bg-blue-900]="selectedFontColor === color.id"
-            [class.border-gray-300]="selectedFontColor !== color.id"
-            [class.dark:border-gray-600]="selectedFontColor !== color.id"
-            [class.hover:border-blue-300]="selectedFontColor !== color.id"
-            [class.dark:hover:border-blue-500]="selectedFontColor !== color.id">
-            <div class="text-center">
-              <div class="w-8 h-8 rounded-full mx-auto mb-2 border-2 border-gray-300"
-                   [style.background-color]="color.preview"></div>
-              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ color.name }}</span>
+      <!-- Typography -->
+      <div class="widget-card rounded-xl p-4 sm:p-6 shadow-xl border">
+        <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-3 sm:mb-4">✍️ Typography</h2>
+        
+        <!-- Font Selection -->
+        <div class="mb-3 sm:mb-4">
+          <label class="text-xs sm:text-sm font-medium text-gray-700 dark:text-white block mb-2">Font Style</label>
+          <div class="grid grid-cols-1 gap-1 sm:gap-2 max-h-40 overflow-y-auto">
+            <div *ngFor="let font of fontOptions" 
+                 class="typography-item p-2 sm:p-3 rounded-lg border cursor-pointer"
+                 [class.border-gray-900]="selectedFont === font.id"
+                 [class.bg-gray-100]="selectedFont === font.id"
+                 [class.dark:bg-gray-700]="selectedFont === font.id"
+                 [class.border-gray-200]="selectedFont !== font.id"
+                 [class.dark:border-gray-600]="selectedFont !== font.id"
+                 (click)="selectFont(font.id)">
+              <span class="text-xs sm:text-sm text-gray-700 dark:text-white" [ngClass]="font.class">{{font.name}}</span>
             </div>
           </div>
         </div>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
-          Choose text color based on your background for best readability
-        </p>
-      </div>
-    </div>
-  </div>
 
-  <!-- Verse Selection -->
-  <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
-    <h2 class="text-xl font-semibold mb-6 text-gray-900 dark:text-gray-100">Choose Your Verses</h2>
-    
-    <!-- Auto-Rotation Toggle -->
-    <div class="mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-      <div class="flex items-center justify-between">
+        <!-- Font Color -->
         <div>
-          <h3 class="font-medium text-gray-900 dark:text-gray-100">Auto-Rotate Verses</h3>
-          <p class="text-sm text-gray-600 dark:text-gray-400">Automatically change verses every hour</p>
-        </div>
-        <label class="inline-flex items-center">
-          <input 
-            type="checkbox" 
-            [(ngModel)]="enableAutoRotation"
-            (change)="toggleAutoRotation()"
-            class="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500 focus:ring-2">
-          <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Enable</span>
-        </label>
-      </div>
-      
-      <!-- Rotation Schedule Settings -->
-      <div *ngIf="enableAutoRotation" class="mt-4 p-4 bg-white dark:bg-gray-800 rounded-lg border">
-        <h4 class="font-medium text-gray-900 dark:text-gray-100 mb-3">Rotation Schedule</h4>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Start Time</label>
-            <input 
-              type="time" 
-              [(ngModel)]="rotationStartTime"
-              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
-          </div>
-          <div>
-            <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">End Time</label>
-            <input 
-              type="time" 
-              [(ngModel)]="rotationEndTime"
-              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
+          <label class="text-sm font-medium text-gray-700 dark:text-white block mb-2">Text Color</label>
+          <div class="flex space-x-3">
+            <div *ngFor="let color of fontColorOptions"
+                 class="typography-item flex items-center space-x-2 cursor-pointer p-2 rounded-lg"
+                 [class.bg-gray-100]="selectedFontColor === color.id"
+                 [class.dark:bg-gray-700]="selectedFontColor === color.id"
+                 (click)="selectFontColor(color.id)">
+              <div class="w-6 h-6 rounded-full border-2 border-gray-300" [style.background-color]="color.preview"></div>
+              <span class="text-sm text-gray-700 dark:text-white">{{color.name}}</span>
+            </div>
           </div>
         </div>
-        <div class="mt-3">
-          <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Change Every</label>
-          <select 
-            [(ngModel)]="rotationInterval"
-            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
-            <option value="1">1 Hour</option>
-            <option value="2">2 Hours</option>
-            <option value="3">3 Hours</option>
-            <option value="6">6 Hours</option>
-            <option value="12">12 Hours</option>
-          </select>
-        </div>
       </div>
-    </div>
-    
-    <!-- Verse Selection -->
-    <div>
-      <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-3">
-        {{ enableAutoRotation ? 'Select Verses for Rotation' : 'Choose Your Favorite Verse' }}
-      </h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div 
-          *ngFor="let verse of favoriteVerses; let i = index"
-          (click)="enableAutoRotation ? toggleVerseSelection(verse) : selectVerse(verse)"
-          class="p-4 border-2 rounded-lg cursor-pointer transition-all transform hover:scale-102 relative"
-          [class.border-blue-500]="enableAutoRotation ? selectedVerses.includes(verse) : selectedVerse === verse"
-          [class.bg-blue-50]="enableAutoRotation ? selectedVerses.includes(verse) : selectedVerse === verse"
-          [class.dark:bg-blue-900]="enableAutoRotation ? selectedVerses.includes(verse) : selectedVerse === verse"
-          [class.border-gray-300]="enableAutoRotation ? !selectedVerses.includes(verse) : selectedVerse !== verse"
-          [class.dark:border-gray-600]="enableAutoRotation ? !selectedVerses.includes(verse) : selectedVerse !== verse"
-          [class.hover:border-gray-400]="enableAutoRotation ? !selectedVerses.includes(verse) : selectedVerse !== verse"
-          [class.dark:hover:border-gray-500]="enableAutoRotation ? !selectedVerses.includes(verse) : selectedVerse !== verse">
-          
-          <!-- Multiple selection checkmark -->
-          <div 
-            *ngIf="enableAutoRotation && selectedVerses.includes(verse)"
-            class="absolute top-2 right-2 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
-            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-            </svg>
-          </div>
-          
-          <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{{ verse }}</p>
-        </div>
-      </div>
-      
-      <!-- Selection Summary for Auto-Rotation -->
-      <div *ngIf="enableAutoRotation" class="mt-4 p-3 bg-blue-50 dark:bg-blue-900 rounded-lg">
-        <p class="text-sm text-blue-800 dark:text-blue-200">
-          <strong>{{ selectedVerses.length }}</strong> verses selected for rotation
-          {{ selectedVerses.length < 2 ? '(Select at least 2 verses)' : '' }}
-        </p>
-      </div>
-    </div>
-  </div>
 
-  <!-- Create Widget Button -->
-  <div class="text-center">
-    <button 
-      (click)="createWidget()"
-      [disabled]="enableAutoRotation ? selectedVerses.length < 2 : !selectedVerse"
-      class="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 disabled:from-gray-400 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 shadow-lg">
-      <span class="flex items-center justify-center gap-2">
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-        </svg>
-        Add to Home Screen
-      </span>
-    </button>
-    <p class="text-sm text-gray-600 dark:text-gray-400 mt-3">
-      {{ enableAutoRotation ? 
-        'Create a widget that automatically changes verses throughout the day' : 
-        'Create a beautiful widget for your phone\'s home screen' }}
-    </p>
+
+    </div>
+
+    <!-- Right Column: Preview & Actions -->
+    <div class="space-y-4 sm:space-y-6 lg:col-span-1">
+      
+      <!-- Widget Preview -->
+      <div class="widget-card rounded-xl p-4 sm:p-6 shadow-xl border">
+        <h2 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-3 sm:mb-4">📱 Widget Preview</h2>
+        
+        <!-- Preview Container -->
+        <div class="rounded-xl p-3 sm:p-6 mb-4 sm:mb-6">
+          <div class="mx-auto w-full max-w-xs sm:max-w-sm">
+            <div class="aspect-square rounded-xl p-4 sm:p-6 flex flex-col justify-center text-center shadow-lg widget-preview"
+                 [ngClass]="getThemeClasses(selectedTheme)"
+                 [style]="getWidgetStyle()">
+              <div [ngClass]="getFontClasses(selectedFont) + ' ' + getFontColorClasses(selectedFontColor)">
+                <p class="text-sm sm:text-base lg:text-lg leading-relaxed break-words hyphens-auto" 
+                   [class.text-xs]="selectedVerse && selectedVerse.length > 200"
+                   [class.text-sm]="selectedVerse && selectedVerse.length > 150 && selectedVerse.length <= 200"
+                   *ngIf="selectedVerse; else placeholder">
+                  {{selectedVerse}}
+                </p>
+                <ng-template #placeholder>
+                  <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-gray-300">
+                    Select a verse to see your widget preview
+                  </p>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget Actions -->
+        <div class="space-y-3">
+          <!-- Create Widget Button -->
+          <button 
+            class="mobile-button w-full bg-gradient-to-r from-gray-800 to-black text-white hover:from-gray-700 hover:to-gray-900 haptic-light"
+            [disabled]="!selectedVerse"
+            [class.opacity-50]="!selectedVerse"
+            [class.cursor-not-allowed]="!selectedVerse"
+            (click)="createWidget()">
+            <span *ngIf="!selectedVerse">Select a verse to create widget</span>
+            <span *ngIf="selectedVerse">Create & Share Widget</span>
+          </button>
+
+          <!-- Install App Button (if available) -->
+          <button 
+            *ngIf="showInstallPrompt"
+            (click)="installApp()"
+            class="w-full py-3 px-6 bg-green-500 text-white rounded-lg font-semibold hover:bg-green-600 transition-all shadow-md hover:shadow-lg transform hover:scale-[1.02]">
+            📲 Install App for Widgets
+          </button>
+
+        </div>
+      </div>
+
+
+    </div>
+
   </div>
 </div>

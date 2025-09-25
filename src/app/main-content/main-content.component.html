@@ -1,5 +1,5 @@
-<div class="min-h-screen bg-main-bg-light dark:bg-main-bg-dark text-gray-900 dark:text-gray-100 ml-16">
-  <div class="p-6 w-full">
+<div class="main-content" [class.sidebar-open]="!isCollapsed">
+  <div class="content-padding">
     <router-outlet></router-outlet>
   </div>
 </div>

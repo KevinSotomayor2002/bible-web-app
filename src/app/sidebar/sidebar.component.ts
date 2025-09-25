@@ -1,6 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, HostBinding } from '@angular/core';
 import { Router } from '@angular/router';
-import { CdkDragDrop, moveItemInArray, CdkDragStart, CdkDragEnd } from '@angular/cdk/drag-drop';
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { SidebarService } from '../services/sidebar.service';
+import { ThemeService } from '../core/services/theme.service';
+import { Subscription } from 'rxjs';
 
 interface SidebarItem {
   id: string;
@@ -14,162 +17,118 @@ interface SidebarItem {
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.css']
 })
-export class SidebarComponent implements OnInit {
+export class SidebarComponent implements OnInit, OnDestroy {
   sidebarItems: SidebarItem[] = [
     { id: '1', label: 'Home', route: '/home' },
-    { id: '2', label: 'Search', route: '/search' },
-    { id: '3', label: 'Favorites', route: '/favorites' },
-    { id: '4', label: 'History', route: '/history' },
-    { id: '5', label: 'Create Widget', route: '/widget' }
+    { id: '2', label: 'Bible Reader', route: '/bible' },
+    { id: '3', label: 'Search', route: '/search' },
+    { id: '4', label: 'Favorites', route: '/favorites' },
+    { id: '5', label: 'History', route: '/history' },
+    { id: '6', label: 'Orthodox', icon: '☦', route: '/orthodox' },
+    { id: '7', label: 'Create Widget', route: '/widget' }
   ];
 
-  private isDragging = false;
-  private dragTimeout: any;
+  isDarkMode = false;
+  isCollapsed = false;
+  private subscriptions = new Subscription();
+  private lastScrollTop = 0;
 
-  // Constrain drag position to stay within drag area only
-  constrainDragPosition = (point: any, dragRef: any) => {
-    const dragArea = document.querySelector('.drag-area') as HTMLElement;
-    if (!dragArea) return point;
+  @HostBinding('class.collapsed')
+  get collapsed() {
+    return this.isCollapsed;
+  }
 
-    const dragAreaRect = dragArea.getBoundingClientRect();
-    
-    // Constrain both x and y to stay within the drag area
-    const constrainedY = Math.max(
-      dragAreaRect.top + 24, // Add padding from top
-      Math.min(point.y, dragAreaRect.bottom - 72) // Add padding from bottom
+  constructor(
+    private router: Router,
+    private sidebarService: SidebarService,
+    private themeService: ThemeService
+  ) { }
+
+  ngOnInit(): void {
+    // Subscribe to theme changes
+    this.subscriptions.add(
+      this.themeService.theme$.subscribe(theme => {
+        this.isDarkMode = theme === 'dark';
+      })
     );
-    
-    const constrainedX = Math.max(
-      dragAreaRect.left + 8,
-      Math.min(point.x, dragAreaRect.right - 56)
+
+    // Subscribe to sidebar state
+    this.subscriptions.add(
+      this.sidebarService.isCollapsed$.subscribe(collapsed => {
+        this.isCollapsed = collapsed;
+      })
     );
+  }
+
+  getIonIcon(itemId: string): string {
+    const isActive = this.isActiveRoute(this.sidebarItems.find(item => item.id === itemId)?.route || '');
     
-    return {
-      x: constrainedX,
-      y: constrainedY
+    const iconMap: { [key: string]: { outline: string, filled: string } } = {
+      '1': { outline: 'home-outline', filled: 'home' },
+      '2': { outline: 'book-outline', filled: 'book' },
+      '3': { outline: 'search-outline', filled: 'search' },
+      '4': { outline: 'heart-outline', filled: 'heart' },
+      '5': { outline: 'time-outline', filled: 'time' },
+      '6': { outline: 'library-outline', filled: 'library' },
+      '7': { outline: 'add-circle-outline', filled: 'add-circle' }
     };
-  };
-
-  constructor(private router: Router) { }
-
-  ngOnInit(): void { }
-
-  drop(event: CdkDragDrop<SidebarItem[]>): void {
-    // Remove hover classes from all items
-    this.clearDragHoverStates();
     
-    if (event.previousIndex !== event.currentIndex) {
-      moveItemInArray(this.sidebarItems, event.previousIndex, event.currentIndex);
-      console.log('Items reordered:', this.sidebarItems.map(item => item.label));
-    }
-  }
-
-  onDragStarted(event: CdkDragStart): void {
-    this.isDragging = true;
-    console.log('Drag started');
+    const iconData = iconMap[itemId];
+    if (!iconData) return 'ellipse-outline';
     
-    // Add dragging class to body for global styles
-    document.body.classList.add('sidebar-dragging');
-    
-    // Add drag enter/leave event listeners for hover effects
-    this.setupDragHoverListeners();
-  }
-
-  onDragEnded(event: CdkDragEnd): void {
-    // Delay to prevent click from firing immediately after drag
-    this.dragTimeout = setTimeout(() => {
-      this.isDragging = false;
-    }, 100);
-    
-    // Remove dragging class and clean up hover states
-    document.body.classList.remove('sidebar-dragging');
-    this.clearDragHoverStates();
-    this.removeDragHoverListeners();
-    console.log('Drag ended');
+    return isActive ? iconData.filled : iconData.outline;
   }
 
   onItemClick(item: SidebarItem, event: Event): void {
-    // Prevent navigation if we're dragging
-    if (this.isDragging) {
-      event.preventDefault();
-      event.stopPropagation();
-      return;
-    }
-    
-    // Small delay to ensure drag has fully ended
-    setTimeout(() => {
-      if (!this.isDragging) {
-        console.log('Navigating to:', item.route);
-        this.navigateTo(item.route);
-      }
-    }, 50);
+    console.log('Navigating to:', item.route);
+    this.router.navigate([item.route]);
   }
 
-  navigateTo(route: string): void {
-    this.router.navigate([route]);
+  toggleTheme(): void {
+    console.log('🌙 Theme toggle clicked!', {
+      currentTheme: this.themeService.getCurrentTheme(),
+      isDarkMode: this.isDarkMode,
+      timestamp: new Date().toLocaleTimeString()
+    });
+    this.themeService.toggleTheme();
+    console.log('🌙 Theme toggled to:', this.themeService.getCurrentTheme());
   }
 
   trackByItemId(index: number, item: SidebarItem): string {
     return item.id;
   }
 
-  // Touch event handlers for better mobile support
-  onTouchStart(event: TouchEvent): void {
-    event.stopPropagation();
+  toggleSidebar(): void {
+    this.sidebarService.toggleSidebar();
   }
 
-  onTouchMove(event: TouchEvent): void {
-    event.stopPropagation();
+  onDrop(event: CdkDragDrop<SidebarItem[]>): void {
+    moveItemInArray(this.sidebarItems, event.previousIndex, event.currentIndex);
   }
 
-  onTouchEnd(event: TouchEvent): void {
-    event.stopPropagation();
+  isActiveRoute(route: string): boolean {
+    return this.router.url === route;
   }
 
-  // Drag hover effect methods
-  private setupDragHoverListeners(): void {
-    const sidebarItems = document.querySelectorAll('.sidebar-item');
-    sidebarItems.forEach(item => {
-      item.addEventListener('dragenter', this.onDragEnter.bind(this));
-      item.addEventListener('dragleave', this.onDragLeave.bind(this));
-    });
-  }
-
-  private removeDragHoverListeners(): void {
-    const sidebarItems = document.querySelectorAll('.sidebar-item');
-    sidebarItems.forEach(item => {
-      item.removeEventListener('dragenter', this.onDragEnter.bind(this));
-      item.removeEventListener('dragleave', this.onDragLeave.bind(this));
-    });
-  }
-
-  private onDragEnter(event: Event): void {
-    const target = event.target as HTMLElement;
-    const sidebarItem = target.closest('.sidebar-item');
-    if (sidebarItem && !sidebarItem.classList.contains('cdk-drag-placeholder')) {
-      sidebarItem.classList.add('drag-hover');
+  // Mobile scroll handling
+  @HostListener('window:scroll', ['$event'])
+  onWindowScroll(): void {
+    if (window.innerWidth <= 768) {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      
+      if (scrollTop > this.lastScrollTop && scrollTop > 100) {
+        // Scrolling down - hide sidebar
+        this.sidebarService.collapseSidebar();
+      } else if (scrollTop < this.lastScrollTop) {
+        // Scrolling up - show sidebar
+        this.sidebarService.expandSidebar();
+      }
+      
+      this.lastScrollTop = scrollTop;
     }
-  }
-
-  private onDragLeave(event: Event): void {
-    const target = event.target as HTMLElement;
-    const sidebarItem = target.closest('.sidebar-item');
-    if (sidebarItem) {
-      sidebarItem.classList.remove('drag-hover');
-    }
-  }
-
-  private clearDragHoverStates(): void {
-    const sidebarItems = document.querySelectorAll('.sidebar-item');
-    sidebarItems.forEach(item => {
-      item.classList.remove('drag-hover');
-    });
   }
 
   ngOnDestroy(): void {
-    if (this.dragTimeout) {
-      clearTimeout(this.dragTimeout);
-    }
-    this.removeDragHoverListeners();
+    this.subscriptions.unsubscribe();
   }
 }

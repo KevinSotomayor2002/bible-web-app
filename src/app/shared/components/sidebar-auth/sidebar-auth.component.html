@@ -1,0 +1,36 @@
+<!-- Sidebar Auth Button -->
+<div class="server-icon auth-button" 
+     (click)="onAuthClick()"
+     [title]="tooltipText"
+     style="cursor: pointer;">
+  <div class="icon-container">
+    <!-- Authenticated User Avatar/Initials -->
+    <div *ngIf="isAuthenticated" class="user-avatar">
+      <img *ngIf="user?.photoURL" 
+           [src]="user.photoURL" 
+           [alt]="user.displayName || 'User'" />
+      <span *ngIf="!user?.photoURL" class="user-initials">
+        {{ userInitials }}
+      </span>
+      <div *ngIf="!user?.emailVerified" class="verification-dot" title="Email not verified"></div>
+    </div>
+    
+    <!-- Login Icon -->
+    <ion-icon *ngIf="!isAuthenticated" name="person-outline"></ion-icon>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div *ngIf="showAuthModal" class="auth-modal-overlay" (click)="closeAuthModal()">
+  <div class="auth-modal" (click)="$event.stopPropagation()">
+    <div class="auth-modal-header">
+      <h3>Authentication</h3>
+      <button class="close-button" (click)="closeAuthModal()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+    <div class="auth-modal-content">
+      <app-auth></app-auth>
+    </div>
+  </div>
+</div>

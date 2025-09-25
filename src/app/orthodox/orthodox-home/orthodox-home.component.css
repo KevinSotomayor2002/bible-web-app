@@ -1,0 +1,559 @@
+/* Immersive Orthodox Home Styles */
+.orthodox-home {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--orthodox-off-white);
+  color: var(--orthodox-text-primary);
+}
+
+/* Light mode readability */
+:host-context(.light) .orthodox-home {
+  background: var(--orthodox-off-white);
+  color: var(--orthodox-text-primary);
+}
+
+/* Dark mode readability */
+:host-context(.dark) .orthodox-home {
+  background: var(--orthodox-dark-bg, #1a1a1a);
+  color: var(--orthodox-dark-text, #f5f5f5);
+}
+
+/* Immersive Header */
+.immersive-header {
+  position: relative;
+  height: 40vh;
+  min-height: 300px;
+  background: linear-gradient(135deg, var(--orthodox-deep-blue) 0%, var(--orthodox-imperial-purple) 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:host-context(.dark) .immersive-header {
+  background: linear-gradient(135deg, var(--orthodox-deep-blue) 0%, var(--orthodox-imperial-purple) 100%);
+}
+
+.sacred-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.cross-constellation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sacred-cross {
+  position: absolute;
+  font-size: 8rem;
+  color: var(--orthodox-byzantine-gold);
+  opacity: 0.3;
+  animation: float 6s ease-in-out infinite;
+}
+
+.sacred-cross.primary {
+  top: 20%;
+  left: 15%;
+  font-size: 12rem;
+  opacity: 0.5;
+  animation-delay: 0s;
+}
+
+.sacred-cross.secondary {
+  top: 60%;
+  right: 20%;
+  animation-delay: 2s;
+}
+
+.sacred-cross.tertiary {
+  bottom: 30%;
+  left: 60%;
+  font-size: 6rem;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.liturgical-time {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem 3rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+:host-context(.dark) .liturgical-time {
+  background: rgba(26, 26, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.liturgical-season {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--orthodox-imperial-purple);
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+:host-context(.dark) .liturgical-season {
+  color: var(--orthodox-byzantine-gold);
+}
+
+.current-day {
+  font-family: 'EB Garamond', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--orthodox-deep-blue);
+  margin: 0.5rem 0;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+:host-context(.dark) .current-day {
+  color: #f5f5f5;
+}
+
+.current-date {
+  font-size: 1.1rem;
+  color: var(--orthodox-text-secondary);
+  font-weight: 500;
+}
+
+:host-context(.dark) .current-date {
+  color: #d1d5db;
+}
+
+/* Sacred Today Section */
+.sacred-today {
+  margin: 3rem 2rem;
+}
+
+.liturgical-card {
+  background: var(--orthodox-card-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--orthodox-byzantine-gold);
+}
+
+:host-context(.dark) .liturgical-card {
+  background: var(--orthodox-dark-card, #2a2a2a);
+  border: 1px solid var(--orthodox-byzantine-gold);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+  background: linear-gradient(45deg, var(--orthodox-deep-blue), var(--orthodox-imperial-purple));
+  padding: 2rem;
+  text-align: center;
+}
+
+:host-context(.dark) .card-header {
+  background: linear-gradient(45deg, var(--orthodox-deep-blue), var(--orthodox-imperial-purple));
+}
+
+.daily-blessing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.blessing-icon {
+  font-size: 2rem;
+  color: var(--orthodox-byzantine-gold);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.daily-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 2.5rem;
+  color: var(--orthodox-off-white);
+  margin: 0;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+}
+
+:host-context(.dark) .daily-title {
+  color: #f5f5f5;
+}
+
+.today-content {
+  padding: 3rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+/* Sacred Items */
+.sacred-item {
+  background: var(--orthodox-parchment);
+  border-radius: 15px;
+  padding: 2rem;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: all 0.3s ease;
+}
+
+:host-context(.dark) .sacred-item {
+  background: var(--orthodox-dark-item, #333333);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.sacred-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  border-color: var(--orthodox-byzantine-gold);
+}
+
+:host-context(.dark) .sacred-item:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sacred-icon {
+  font-size: 1.8rem;
+  color: var(--orthodox-byzantine-gold);
+  text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+}
+
+.item-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--orthodox-deep-blue);
+  margin: 0;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+:host-context(.dark) .item-title {
+  color: #f5f5f5;
+}
+
+/* Saint Card */
+.saint-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+:host-context(.dark) .saint-card {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+.saint-halo {
+  font-size: 1.5rem;
+  color: var(--orthodox-byzantine-gold);
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+  50% { text-shadow: 0 0 15px rgba(212, 175, 55, 0.8); }
+}
+
+.saint-name {
+  font-weight: 700;
+  color: var(--orthodox-text-primary);
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+:host-context(.dark) .saint-name {
+  color: #f5f5f5;
+}
+
+.saint-title {
+  font-size: 0.9rem;
+  color: var(--orthodox-text-meta);
+  font-style: italic;
+}
+
+:host-context(.dark) .saint-title {
+  color: #d1d5db;
+}
+
+/* Scripture Readings */
+.readings-scrolls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.scripture-reading {
+  padding: 1rem;
+  background: rgba(13, 27, 42, 0.05);
+  border-radius: 8px;
+  border-left: 4px solid var(--orthodox-byzantine-gold);
+}
+
+:host-context(.dark) .scripture-reading {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.reading-label {
+  font-weight: 600;
+  color: var(--orthodox-deep-blue);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+:host-context(.dark) .reading-label {
+  color: var(--orthodox-byzantine-gold);
+}
+
+.reading-text {
+  color: var(--orthodox-text-secondary);
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+}
+
+:host-context(.dark) .reading-text {
+  color: #d1d5db;
+}
+
+/* Fasting Status */
+.fasting-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: linear-gradient(45deg, rgba(34, 139, 34, 0.1), rgba(50, 205, 50, 0.1));
+  border-radius: 10px;
+  border: 1px solid rgba(34, 139, 34, 0.3);
+}
+
+:host-context(.dark) .fasting-status {
+  background: linear-gradient(45deg, rgba(34, 139, 34, 0.15), rgba(50, 205, 50, 0.15));
+}
+
+.fast-emblem {
+  font-size: 1.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.fast-guidance {
+  font-weight: 600;
+  color: var(--orthodox-text-primary);
+}
+
+:host-context(.dark) .fast-guidance {
+  color: #f5f5f5;
+}
+
+/* Sacred Pathways */
+.sacred-pathways {
+  margin: 4rem 2rem;
+  padding: 3rem 0;
+  background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.05), transparent);
+}
+
+:host-context(.dark) .sacred-pathways {
+  background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.1), transparent);
+}
+
+.pathways-blessing {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.pathway-cross {
+  font-size: 2.5rem;
+  color: var(--orthodox-byzantine-gold);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.pathways-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 2.8rem;
+  color: var(--orthodox-deep-blue);
+  margin: 0;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+}
+
+:host-context(.dark) .pathways-title {
+  color: #f5f5f5;
+}
+
+.spiritual-journey {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.pathway-portal {
+  background: var(--orthodox-card-bg);
+  border-radius: 20px;
+  padding: 2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+:host-context(.dark) .pathway-portal {
+  background: var(--orthodox-dark-card, #2a2a2a);
+}
+
+.pathway-portal:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--orthodox-byzantine-gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+:host-context(.dark) .pathway-portal:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.portal-sanctuary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  height: 80px;
+}
+
+.portal-light {
+  font-size: 3rem;
+  z-index: 2;
+  position: relative;
+  color: var(--orthodox-byzantine-gold);
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+}
+
+.portal-aura {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pathway-portal:hover .portal-aura {
+  opacity: 1;
+  animation: aura-pulse 2s ease-in-out infinite;
+}
+
+@keyframes aura-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.pathway-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.6rem;
+  color: var(--orthodox-deep-blue);
+  margin: 0 0 0.75rem 0;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+:host-context(.dark) .pathway-name {
+  color: #f5f5f5;
+}
+
+.pathway-blessing {
+  color: var(--orthodox-text-secondary);
+  line-height: 1.5;
+  margin: 0;
+  font-size: 1rem;
+  text-align: center;
+  font-style: italic;
+}
+
+:host-context(.dark) .pathway-blessing {
+  color: #d1d5db;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .immersive-header {
+    height: 35vh;
+    min-height: 250px;
+  }
+  
+  .sacred-cross.primary {
+    font-size: 8rem;
+  }
+  
+  .liturgical-time {
+    padding: 1.5rem 2rem;
+    margin: 0 1rem;
+  }
+  
+  .current-day {
+    font-size: 2.2rem;
+  }
+  
+  .sacred-today {
+    margin: 2rem 1rem;
+  }
+  
+  .today-content {
+    grid-template-columns: 1fr;
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+  
+  .sacred-pathways {
+    margin: 3rem 1rem;
+  }
+  
+  .spiritual-journey {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .pathway-portal {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .current-day {
+    font-size: 1.8rem;
+  }
+  
+  .pathways-title {
+    font-size: 2.2rem;
+  }
+  
+  .sacred-item {
+    padding: 1.5rem;
+  }
+}

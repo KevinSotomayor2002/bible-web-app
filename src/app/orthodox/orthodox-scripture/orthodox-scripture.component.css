@@ -1,0 +1,268 @@
+/* Orthodox Scripture Styles */
+.orthodox-scripture {
+  width: 100%;
+  height: 100%;
+}
+
+/* Scripture Header */
+.scripture-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 2.5rem;
+  color: var(--orthodox-deep-blue);
+  margin: 0 0 0.5rem 0;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  color: var(--orthodox-text-secondary);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Scripture Content Layout */
+.scripture-content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  min-height: 600px;
+}
+
+/* Scripture Sidebar */
+.scripture-sidebar {
+  background: var(--orthodox-card-bg);
+  padding: 1.5rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-right: 2px solid var(--orthodox-byzantine-gold);
+}
+
+.category-section {
+  margin-bottom: 2rem;
+}
+
+.category-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--orthodox-deep-blue);
+  margin-bottom: 1rem;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--orthodox-byzantine-gold);
+  padding-bottom: 0.5rem;
+}
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--orthodox-parchment);
+  cursor: pointer;
+  transition: all 150ms ease-in-out;
+  border-bottom: 1px solid var(--orthodox-border-color);
+}
+
+.book-item:hover {
+  background: var(--orthodox-byzantine-gold);
+  color: var(--orthodox-deep-blue);
+  transform: translateX(4px);
+}
+
+.book-name {
+  font-weight: 500;
+  color: var(--orthodox-text-primary);
+}
+
+.book-chapters {
+  font-size: 0.9rem;
+  color: var(--orthodox-text-meta);
+}
+
+/* Scripture Reader */
+.scripture-reader {
+  background: var(--orthodox-card-bg);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-header {
+  background: var(--orthodox-deep-blue);
+  color: var(--orthodox-off-white);
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.reader-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.book-select,
+.chapter-select {
+  background: var(--orthodox-parchment);
+  color: var(--orthodox-text-primary);
+  border: 1px solid var(--orthodox-byzantine-gold);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-family: 'Noto Serif', serif;
+}
+
+.book-select:disabled,
+.chapter-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reader-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  background: var(--orthodox-byzantine-gold);
+  color: var(--orthodox-deep-blue);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease-in-out;
+  font-variant: small-caps;
+}
+
+.action-btn:hover {
+  background: var(--orthodox-imperial-purple);
+  color: var(--orthodox-off-white);
+}
+
+/* Scripture Text */
+.scripture-text {
+  padding: 2rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chapter-header {
+  margin-bottom: 2rem;
+  text-align: center;
+  border-bottom: 2px solid var(--orthodox-byzantine-gold);
+  padding-bottom: 1rem;
+}
+
+.chapter-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--orthodox-deep-blue);
+  margin: 0;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.verses {
+  line-height: 1.8;
+  font-size: 18px;
+  color: var(--orthodox-text-primary);
+}
+
+.verse {
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.verse-number {
+  font-size: 0.8em;
+  color: var(--orthodox-byzantine-gold);
+  font-weight: 600;
+  margin-right: 0.5rem;
+  vertical-align: super;
+  line-height: 1;
+}
+
+.verse-text {
+  font-family: 'Noto Serif', 'Gentium Plus', serif;
+  color: var(--orthodox-text-primary);
+}
+
+/* Scripture Placeholder */
+.scripture-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--orthodox-text-meta);
+}
+
+.placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: var(--orthodox-byzantine-gold);
+}
+
+.scripture-placeholder h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--orthodox-text-secondary);
+  margin-bottom: 0.5rem;
+  font-variant: small-caps;
+}
+
+.scripture-placeholder p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .scripture-content {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .scripture-sidebar {
+    max-height: 300px;
+  }
+  
+  .reader-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .reader-controls {
+    justify-content: center;
+  }
+  
+  .reader-actions {
+    justify-content: center;
+  }
+  
+  .scripture-text {
+    padding: 1.5rem;
+  }
+  
+  .page-title {
+    font-size: 2rem;
+  }
+}

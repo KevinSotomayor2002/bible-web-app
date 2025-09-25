@@ -1,86 +1,153 @@
-<div class="max-w-6xl mx-auto p-6">
-  <!-- Hero Section -->
-  <div class="text-center mb-12">
-    <div class="mb-6">
-      <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-2xl">
-        <span class="text-white font-bold text-3xl tracking-tight">VF</span>
+<!-- VerseFlow Home -->
+<div class="min-h-screen">
+  <section class="relative px-6 py-20 lg:py-32">
+    <div class="max-w-5xl mx-auto text-center space-y-8">
+      <div class="flex justify-center">
+        <div class="w-20 h-20 lg:w-24 lg:h-24 rounded-3xl bg-black dark:bg-white shadow-2xl flex items-center justify-center">
+          <span class="text-white dark:text-black font-bold text-2xl lg:text-3xl tracking-tight">VF</span>
+        </div>
+      </div>
+      <h1 class="text-4xl lg:text-6xl xl:text-7xl font-black text-black dark:text-white leading-tight">
+        A Bible home for every believer.
+      </h1>
+      <p class="text-xl lg:text-2xl text-black dark:text-gray-200 max-w-3xl mx-auto leading-relaxed">
+        VerseFlow is a calm home for Christians learning to keep Scripture, prayer, study, and formation in step. Create the mix that serves your season and let the workspace grow with you.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a routerLink="/bible" class="w-full sm:w-auto inline-flex justify-center px-8 py-4 bg-black dark:bg-white text-white dark:text-black rounded-2xl font-semibold text-lg hover:scale-105 transition-all shadow-xl">
+          Start reading now
+        </a>
+        <a routerLink="/widget" class="w-full sm:w-auto inline-flex justify-center px-8 py-4 border-2 border-black dark:border-white text-black dark:text-white rounded-2xl font-semibold text-lg hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
+          Browse add-on tools
+        </a>
       </div>
     </div>
-    <h1 class="text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-      Welcome to <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Verse Flow</span>
-    </h1>
-    <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-      Create beautiful Bible verse widgets, search scripture, and keep your favorite verses close to your heart.
-    </p>
-  </div>
+  </section>
 
-  <!-- Features Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-    <!-- Widget Feature -->
-    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-      <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-        </svg>
+  <section class="px-6 py-20 bg-white dark:bg-black">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 space-y-4">
+        <h2 class="text-3xl lg:text-4xl font-bold text-black dark:text-white">
+          Crafted to grow with your walk
+        </h2>
+        <p class="text-xl text-black dark:text-gray-200 max-w-2xl mx-auto">
+          Morning reflections, evening offices, quick catches between meetings. VerseFlow remembers where you left off and keeps your rhythm unbroken.
+        </p>
       </div>
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Create Widgets</h3>
-      <p class="text-gray-600 dark:text-gray-400 text-sm">Design beautiful home screen widgets with your favorite Bible verses.</p>
-    </div>
-
-    <!-- Search Feature -->
-    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-      <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-        </svg>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="group">
+          <div class="home-card rounded-3xl p-8 lg:p-10 text-center h-full hover:scale-105 transition-all duration-300">
+            <div class="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-6 flex items-center justify-center">
+              <ion-icon name="book-outline" class="text-3xl lg:text-4xl text-black dark:text-white"></ion-icon>
+            </div>
+            <h3 class="text-2xl font-bold text-black dark:text-white mb-4">
+              Reading rhythms
+            </h3>
+            <p class="text-black dark:text-gray-200 text-lg leading-relaxed">
+              Set a pace for weekday readings, weekend meditations, or simple refreshers. The plan adjusts whenever your day changes.
+            </p>
+          </div>
+        </div>
+        <div class="group">
+          <div class="home-card rounded-3xl p-8 lg:p-10 text-center h-full hover:scale-105 transition-all duration-300">
+            <div class="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-6 flex items-center justify-center">
+              <ion-icon name="grid-outline" class="text-3xl lg:text-4xl text-black dark:text-white"></ion-icon>
+            </div>
+            <h3 class="text-2xl font-bold text-black dark:text-white mb-4">
+              Sidebar workbench
+            </h3>
+            <p class="text-black dark:text-gray-200 text-lg leading-relaxed">
+              Arrange prayers, study notes, playlists, and widgets in the sidebar. Every panel can be pinned, resized, or hidden for the moment.
+            </p>
+          </div>
+        </div>
+        <div class="group">
+          <div class="home-card rounded-3xl p-8 lg:p-10 text-center h-full hover:scale-105 transition-all duration-300">
+            <div class="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-6 flex items-center justify-center">
+              <ion-icon name="sparkles-outline" class="text-3xl lg:text-4xl text-black dark:text-white"></ion-icon>
+            </div>
+            <h3 class="text-2xl font-bold text-black dark:text-white mb-4">
+              Formation companions
+            </h3>
+            <p class="text-black dark:text-gray-200 text-lg leading-relaxed">
+              Launch guided lectio, memory games, or community challenges to keep families and small groups engaged between Sundays.
+            </p>
+          </div>
+        </div>
       </div>
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Search Scripture</h3>
-      <p class="text-gray-600 dark:text-gray-400 text-sm">Find any Bible verse quickly with our powerful search engine.</p>
     </div>
+  </section>
 
-    <!-- Favorites Feature -->
-    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-      <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-500 rounded-lg flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
+  <section class="px-6 py-20">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6 text-left">
+        <h2 class="text-3xl lg:text-4xl font-bold text-black dark:text-white">
+          A growing library of sacred tools
+        </h2>
+        <p class="text-lg lg:text-xl text-black dark:text-gray-200 leading-relaxed">
+          VerseFlow Marketplace collects study suites, formation journeys, and playful discipleship tools curated by pastors, catechists, and educators. Build a library that grows with your season.
+        </p>
+        <ul class="space-y-3 text-black dark:text-gray-200 text-lg">
+          <li class="flex items-start gap-3"><ion-icon name="checkmark-circle-outline" class="mt-1"></ion-icon><span>Orthodox fasting planners, icon meditations, and hymnody collections.</span></li>
+          <li class="flex items-start gap-3"><ion-icon name="checkmark-circle-outline" class="mt-1"></ion-icon><span>Catholic rosary companions, saints of the day, RCIA study tracks.</span></li>
+          <li class="flex items-start gap-3"><ion-icon name="checkmark-circle-outline" class="mt-1"></ion-icon><span>Family quizzes, youth group challenges, and small group scripture labs.</span></li>
+        </ul>
+        <a routerLink="/widget" class="inline-flex items-center gap-3 px-6 py-3 border border-black dark:border-white rounded-full text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
+          Browse the tool library
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </a>
       </div>
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Save Favorites</h3>
-      <p class="text-gray-600 dark:text-gray-400 text-sm">Keep track of your most meaningful verses and access them anytime.</p>
-    </div>
-
-    <!-- History Feature -->
-    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-      <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
-        </svg>
+      <div class="home-card rounded-3xl p-10 space-y-6 text-left">
+        <span class="text-sm uppercase tracking-[0.3em] text-black dark:text-gray-200">Highlights</span>
+        <h3 class="text-2xl font-semibold text-black dark:text-white">This week’s community favorites</h3>
+        <div class="space-y-4 text-black dark:text-gray-200">
+          <div>
+            <p class="font-medium text-lg">“Morning Office for Busy Parents”</p>
+            <p class="text-sm text-black dark:text-gray-400">A 10-minute chant, psalm, and reflection set written for school-day mornings.</p>
+          </div>
+          <div>
+            <p class="font-medium text-lg">“Journeys through the Desert Fathers”</p>
+            <p class="text-sm text-black dark:text-gray-400">Wisdom readings paired with icons, meditative prompts, and journaling space.</p>
+          </div>
+          <div>
+            <p class="font-medium text-lg">“Catechism Quiz Nights”</p>
+            <p class="text-sm text-black dark:text-gray-400">Round-based scripture and doctrine games for youth groups and classrooms.</p>
+          </div>
+        </div>
       </div>
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Reading History</h3>
-      <p class="text-gray-600 dark:text-gray-400 text-sm">View your recent verses and continue your spiritual journey.</p>
     </div>
-  </div>
+  </section>
 
-  <!-- Daily Verse Section -->
-  <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-8 text-center text-white mb-12">
-    <h2 class="text-2xl font-bold mb-4">Verse of the Day</h2>
-    <blockquote class="text-lg italic mb-4 max-w-2xl mx-auto">
-      "For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, to give you hope and a future."
-    </blockquote>
-    <cite class="text-blue-200 font-medium">— Jeremiah 29:11</cite>
-  </div>
-
-  <!-- Get Started CTA -->
-  <div class="text-center">
-    <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">Ready to Get Started?</h2>
-    <p class="text-gray-600 dark:text-gray-400 mb-8">Explore the features using the navigation on the left</p>
-    <div class="flex justify-center gap-4">
-      <button class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg">
-        Create Your First Widget
-      </button>
-      <button class="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg font-semibold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
-        Search Scripture
-      </button>
+  <section class="px-6 py-20">
+    <div class="max-w-4xl mx-auto">
+      <div class="home-card rounded-3xl p-8 lg:p-12 text-center">
+        <div class="mb-6">
+          <span class="inline-block px-4 py-2 bg-black text-white dark:bg-white dark:text-black rounded-full text-sm font-medium">
+            Today’s inspiration
+          </span>
+        </div>
+        <blockquote class="text-2xl lg:text-3xl font-medium text-black dark:text-white mb-6 leading-relaxed">
+          “Your word is a lamp to my feet and a light to my path.”
+        </blockquote>
+        <cite class="text-lg text-black dark:text-gray-300 font-medium">
+          Psalm 119:105
+        </cite>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="px-6 py-20 text-center">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <h2 class="text-3xl lg:text-4xl font-bold text-black dark:text-white">
+        Start crafting your rule of life
+      </h2>
+      <p class="text-xl text-black dark:text-gray-200">
+        VerseFlow keeps Scripture, prayer, study, and formation together. Shape a daily rule you can actually keep and share with those walking alongside you.
+      </p>
+      <a routerLink="/bible" class="inline-flex items-center gap-3 px-10 py-5 bg-black dark:bg-white text-white dark:text-black rounded-2xl font-bold text-lg hover:scale-105 transition-all shadow-xl">
+        Open today’s readings
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </a>
+    </div>
+  </section>
 </div>

@@ -1,8 +1,17 @@
-<div class="min-h-screen w-full flex bg-gray-100 dark:bg-gray-900">
-  <div class="flex-shrink-0">
-    <app-sidebar></app-sidebar>
+<div class="app-container" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <app-sidebar></app-sidebar>
+  
+  <!-- Floating hamburger menu when sidebar is collapsed -->
+  <div class="floating-menu-toggle" 
+       *ngIf="isSidebarCollapsed" 
+       (click)="toggleSidebar()"
+       title="Open Menu">
+    <div class="floating-icon">
+      <ion-icon name="menu"></ion-icon>
+    </div>
   </div>
-  <div class="flex-1 overflow-hidden">
+  
+  <div class="main-content-wrapper">
     <app-main-content></app-main-content>
   </div>
 </div>

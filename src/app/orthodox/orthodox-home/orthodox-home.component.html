@@ -1,0 +1,129 @@
+<div class="orthodox-home">
+  <!-- Immersive Header -->
+  <section class="immersive-header">
+    <div class="sacred-backdrop">
+      <div class="cross-constellation">
+        <div class="sacred-cross primary">☩</div>
+        <div class="sacred-cross secondary">✠</div>
+        <div class="sacred-cross tertiary">†</div>
+      </div>
+    </div>
+    <div class="liturgical-time">
+      <div class="time-indicator">
+        <div class="liturgical-season">Ordinary Time</div>
+        <div class="current-day">{{ currentDate | date:'EEEE' }}</div>
+        <div class="current-date">{{ currentDate | date:'MMMM d, y' }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sacred Today Section -->
+  <section class="sacred-today">
+    <div class="liturgical-card">
+      <div class="card-header">
+        <div class="daily-blessing">
+          <div class="blessing-icon">☩</div>
+          <h2 class="daily-title">Sacred Day</h2>
+        </div>
+      </div>
+      
+      <div class="today-content">
+        <div class="sacred-item">
+          <div class="item-header">
+            <div class="sacred-icon">👑</div>
+            <h3 class="item-title">Venerated Saints</h3>
+          </div>
+          <div class="saint-card">
+            <div class="saint-halo">✨</div>
+            <div class="saint-details">
+              <div class="saint-name">St. Nektarios of Aegina</div>
+              <div class="saint-title">Wonderworker & Miracle Worker</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sacred-item">
+          <div class="item-header">
+            <div class="sacred-icon">📜</div>
+            <h3 class="item-title">Sacred Readings</h3>
+          </div>
+          <div class="readings-scrolls">
+            <div class="scripture-reading">
+              <div class="reading-label">Apostolic Word</div>
+              <div class="reading-text">Galatians 4:22-27</div>
+            </div>
+            <div class="scripture-reading">
+              <div class="reading-label">Gospel Light</div>
+              <div class="reading-text">Luke 8:5-15</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sacred-item">
+          <div class="item-header">
+            <div class="sacred-icon">🕊️</div>
+            <h3 class="item-title">Spiritual Discipline</h3>
+          </div>
+          <div class="fasting-status">
+            <div class="fast-emblem abundance">🌿</div>
+            <div class="fast-guidance">Feast Day - Celebrate with Joy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sacred Pathways -->
+  <section class="sacred-pathways">
+    <div class="pathways-blessing">
+      <div class="pathway-cross">✠</div>
+      <h2 class="pathways-title">Sacred Pathways</h2>
+    </div>
+    
+    <div class="spiritual-journey">
+      <a class="pathway-portal" routerLink="/orthodox/scripture">
+        <div class="portal-sanctuary">
+          <div class="portal-light">📖</div>
+          <div class="portal-aura"></div>
+        </div>
+        <div class="pathway-details">
+          <h3 class="pathway-name">Sacred Scripture</h3>
+          <p class="pathway-blessing">Septuagint & Apostolic Writings</p>
+        </div>
+      </a>
+
+      <a class="pathway-portal" routerLink="/orthodox/calendar">
+        <div class="portal-sanctuary">
+          <div class="portal-light">⛪</div>
+          <div class="portal-aura"></div>
+        </div>
+        <div class="pathway-details">
+          <h3 class="pathway-name">Liturgical Year</h3>
+          <p class="pathway-blessing">Feasts, Fasts & Sacred Seasons</p>
+        </div>
+      </a>
+
+      <a class="pathway-portal" routerLink="/orthodox/prayers">
+        <div class="portal-sanctuary">
+          <div class="portal-light">🕯️</div>
+          <div class="portal-aura"></div>
+        </div>
+        <div class="pathway-details">
+          <h3 class="pathway-name">Sacred Prayers</h3>
+          <p class="pathway-blessing">Divine Liturgy & Holy Hours</p>
+        </div>
+      </a>
+
+      <a class="pathway-portal" routerLink="/orthodox/saints">
+        <div class="portal-sanctuary">
+          <div class="portal-light">👑</div>
+          <div class="portal-aura"></div>
+        </div>
+        <div class="pathway-details">
+          <h3 class="pathway-name">Cloud of Witnesses</h3>
+          <p class="pathway-blessing">Saints & Holy Martyrs</p>
+        </div>
+      </a>
+    </div>
+  </section>
+</div>

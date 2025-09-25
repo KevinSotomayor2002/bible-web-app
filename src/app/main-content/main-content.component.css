@@ -1,1 +1,37 @@
 /* Main content area styles */
+.main-content {
+  width: 100%;
+  height: 100vh;
+  background: var(--bible-reader-bg);
+  transition: all 0.3s ease;
+  overflow-y: auto;
+}
+
+/* When sidebar is open, adjust content positioning */
+.main-content.sidebar-open {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.content-padding {
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Remove padding for Orthodox page to allow full screen */
+.content-padding:has(app-orthodox) {
+  padding: 0;
+}
+
+/* Theme responsive text colors */
+.main-content {
+  color: var(--bible-reader-text);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .content-padding {
+    padding: 16px;
+  }
+}

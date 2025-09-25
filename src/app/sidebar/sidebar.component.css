@@ -1,159 +1,223 @@
-/* Drag preview contained within parent */
-.drag-area .cdk-drag-preview {
-  box-sizing: border-box;
-  border-radius: 50% !important;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3) !important;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-  color: white !important;
-  transform: scale(1.25) !important;
-  z-index: 10 !important; /* Stay within drag area stacking context */
-  position: absolute !important; /* Changed from fixed to absolute */
-  width: 48px !important;
-  height: 48px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: grabbing !important;
-  transition: none !important;
-  pointer-events: none !important;
-  border: 2px solid rgba(255, 255, 255, 0.6) !important;
-  will-change: transform !important;
+/* Clean Monochrome Sidebar */
+:host {
+  display: block;
+  width: 72px;
+  height: 100vh;
+  background: var(--bible-reader-modal-bg);
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 2px 0 10px var(--bible-reader-border);
+  transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Ensure drag area has proper stacking context */
-.drag-area {
-  position: relative;
-  overflow: hidden; /* Prevent preview from escaping */
-  z-index: 1;
-}
-
-/* Ultra-smooth lightweight animations */
-.cdk-drag {
-  transition: transform 120ms ease-out;
-  will-change: transform;
-}
-
-.cdk-drag-animating {
-  transition: transform 180ms ease-out !important;
-}
-
-.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
-  transition: transform 120ms ease-out !important;
-}
-
-/* Lightweight placeholder for better performance */
-.cdk-drag-placeholder {
-  opacity: 0.3 !important;
-  width: 48px;
-  height: 48px;
-  margin: 0 8px 12px 8px;
-  border: 1px dashed rgba(103, 126, 234, 0.5) !important;
-  border-radius: 50% !important;
-  background: rgba(103, 126, 234, 0.05) !important;
-  transition: opacity 150ms ease-out;
-  transform: scale(0.95);
-  will-change: opacity, transform;
-}
-
-/* Smooth hover effects for dragged items */
-.cdk-drop-list-dragging .sidebar-item:not(.cdk-drag-placeholder):not(.cdk-drag-disabled) {
-  transition: transform 120ms ease-out !important;
-  will-change: transform;
-}
-
-/* Subtle scale reduction for hovered items */
-.cdk-drop-list-dragging .sidebar-item.drag-hover {
-  transform: scale(0.9) !important;
-  opacity: 0.8;
-  transition: all 120ms ease-out;
-}
-
-/* Original dragged item becomes subtle during drag */
-.cdk-drag-disabled {
-  opacity: 0.4 !important;
-  transform: scale(0.8) !important;
-  transition: all 120ms ease-out !important;
-}
-
-/* Remove pulse animation for smoother experience */
-@keyframes pulse {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 0; }
-}
-
-/* Enhanced drag handle */
-.cdk-drag {
-  touch-action: none;
-  -webkit-user-drag: none;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* Touch-friendly drag handle */
-.cdk-drag-handle {
-  cursor: grab;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.cdk-drag-handle:active {
-  cursor: grabbing;
-}
-
-/* Prevent text selection during drag */
-.sidebar-container {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-/* Global dragging state */
-body.sidebar-dragging {
-  cursor: grabbing !important;
-  user-select: none;
-}
-
-body.sidebar-dragging * {
-  cursor: grabbing !important;
+:host.collapsed {
+  transform: translateX(-100%);
+  opacity: 0;
   pointer-events: none;
 }
 
-body.sidebar-dragging .cdk-drag-preview {
-  pointer-events: auto;
+.discord-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 0;
+  align-items: center;
 }
 
-/* Lightweight hover animations - only when not dragging */
-.group:hover:not(.cdk-drag-disabled):not(.cdk-drop-list-dragging *) {
-  transform: scale(1.05);
-  transition: transform 100ms ease-out;
+/* Menu Toggle */
+.menu-toggle {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bible-reader-border);
+  position: relative;
+  z-index: 1001;
 }
 
-/* Mobile-specific improvements */
-@media (hover: none) and (pointer: coarse) {
-  .cdk-drag-handle {
+.menu-toggle .icon-container {
+  border-radius: 16px !important;
+}
+
+.menu-toggle:hover .icon-container {
+  border-radius: 12px !important;
+}
+
+/* Remove collapsed specific styling since sidebar hides completely */
+
+.sidebar-items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  padding: 0 12px;
+}
+
+/* Server Icons */
+.server-icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-container {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bible-reader-hover-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  overflow: hidden;
+  box-shadow: 0 1px 3px var(--bible-reader-border);
+}
+
+.server-icon:hover .icon-container {
+  border-radius: 16px;
+  background: var(--bible-reader-selected-bg);
+  transform: translateY(-1px);
+}
+
+.server-icon.active .icon-container {
+  border-radius: 50%;
+  background: var(--bible-reader-text);
+  box-shadow: 0 2px 8px var(--bible-reader-border);
+}
+
+.icon-container ion-icon {
+  font-size: 20px;
+  color: var(--bible-reader-secondary-text);
+  transition: color 0.15s ease;
+}
+
+.server-icon:hover .icon-container ion-icon {
+  color: var(--bible-reader-text);
+}
+
+.server-icon.active .icon-container ion-icon {
+  color: var(--bible-reader-bg);
+}
+
+/* Active Indicator */
+.active-indicator {
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 40px;
+  background: var(--bible-reader-text);
+  border-radius: 0 4px 4px 0;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from {
+    height: 0;
+  }
+  to {
+    height: 40px;
+  }
+}
+
+/* Hover indicator */
+.server-icon:hover::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background: var(--bible-reader-text);
+  border-radius: 0 4px 4px 0;
+  transition: height 0.15s ease;
+}
+
+.server-icon.active:hover::before {
+  display: none;
+}
+
+/* Bottom Controls */
+.bottom-controls {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--bible-reader-border);
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.theme-toggle {
+  margin: 0;
+}
+
+/* Drag & Drop */
+.cdk-drag-preview {
+  display: none !important;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.6;
+  background: rgba(88, 101, 242, 0.3);
+  border: 2px dashed #5865f2;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
     opacity: 0.8;
-    width: 20px;
-    height: 20px;
+  }
+}
+
+.cdk-drop-list-dragging .server-icon:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Mobile specific adjustments */
+@media (max-width: 768px) {
+  :host {
+    transition: transform 0.3s ease;
   }
   
-  .group:hover {
-    transform: none;
+  :host.hide-mobile {
+    transform: translateX(-100%);
+  }
+  
+  .server-icon {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .icon-container {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .icon-container ion-icon {
+    font-size: 18px;
   }
 }
 
-/* Better visual feedback for mobile */
-.cdk-drag-handle {
-  transition: all 200ms ease;
+/* Scroll behavior */
+.sidebar-items {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.cdk-drag-handle:hover {
-  background: rgba(59, 130, 246, 0.8) !important;
-  transform: scale(1.1);
-}
-
-/* Ensure proper stacking */
-.cdk-drop-list {
-  min-height: 200px;
+.sidebar-items::-webkit-scrollbar {
+  display: none;
 }

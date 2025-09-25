@@ -1,0 +1,199 @@
+<section class="profile-shell" *ngIf="user as current">
+  <div class="profile-header">
+    <div class="profile-cover">
+      <div class="cover-noise"></div>
+      <div class="cover-gradient"></div>
+    </div>
+
+    <div class="profile-identity">
+      <div class="avatar-stack">
+        <div class="avatar-ring">
+          <img *ngIf="current.photoURL; else avatarFallback" [src]="current.photoURL" [alt]="current.displayName || 'Profile avatar'" />
+          <ng-template #avatarFallback>
+            <div class="avatar-placeholder">
+              <ion-icon name="person-outline"></ion-icon>
+            </div>
+          </ng-template>
+        </div>
+        <div class="avatar-actions">
+          <button class="surface-button" [disabled]="isUploading" (click)="triggerFileSelect(fileInput)">
+            <ion-icon name="camera-outline"></ion-icon>
+            Change photo
+          </button>
+          <button class="surface-button subtle" [disabled]="isUploading || !current.photoURL" (click)="removeAvatar()">
+            <ion-icon name="close-outline"></ion-icon>
+            Remove
+          </button>
+          <input #fileInput type="file" accept="image/*" hidden (change)="onAvatarChange($event)" />
+        </div>
+      </div>
+
+      <div class="identity-meta">
+        <div class="identity-top">
+          <h1>{{ current.displayName || current.email }}</h1>
+          <p class="identity-email">{{ current.email }}</p>
+        </div>
+        <div class="identity-stats">
+          <div class="stat-card">
+            <span class="stat-label">Member since</span>
+            <span class="stat-value">{{ joinedOn }}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Reading goal</span>
+            <span class="stat-value">{{ profileForm.value.readingGoalMinutes || 15 }} min/day</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Current streak</span>
+            <span class="stat-value">{{ current.readingStreak || 0 }} days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <section class="profile-panel primary">
+      <header class="panel-head">
+        <div>
+          <h2>Profile details</h2>
+          <p>Update the basics that appear across your devices.</p>
+        </div>
+        <button class="surface-button" [disabled]="isSaving || profileForm.invalid" (click)="saveProfile()">
+          <ion-icon *ngIf="!isSaving" name="save-outline"></ion-icon>
+          <ion-icon *ngIf="isSaving" class="spin" name="refresh-outline"></ion-icon>
+          <span>{{ isSaving ? 'Saving…' : 'Save changes' }}</span>
+        </button>
+      </header>
+
+      <form [formGroup]="profileForm" class="profile-form">
+        <div class="form-row">
+          <label for="displayName">Display name</label>
+          <div class="form-control" [class.has-error]="profileForm.get('displayName')?.invalid && profileForm.get('displayName')?.touched">
+            <ion-icon name="person-outline"></ion-icon>
+            <input id="displayName" type="text" formControlName="displayName" placeholder="Your name" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="bio">Bio</label>
+          <div class="form-control text-area">
+            <ion-icon name="create-outline"></ion-icon>
+            <textarea id="bio" formControlName="bio" rows="4" placeholder="Briefly share how you engage with Scripture"></textarea>
+          </div>
+          <div class="form-meta">
+            <span>{{ profileForm.value.bio?.length || 0 }}/260</span>
+          </div>
+        </div>
+
+        <div class="form-split">
+          <div class="form-row">
+            <label for="location">Location</label>
+            <div class="form-control">
+              <ion-icon name="location-outline"></ion-icon>
+              <input id="location" type="text" formControlName="location" placeholder="City, Country" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="readingGoal">Daily reading goal</label>
+            <div class="form-control">
+              <ion-icon name="timer-outline"></ion-icon>
+              <input id="readingGoal" type="number" min="1" max="240" formControlName="readingGoalMinutes" />
+              <span class="control-suffix">minutes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="favoriteVerse">Favorite verse</label>
+          <div class="form-control">
+            <ion-icon name="book-outline"></ion-icon>
+            <input id="favoriteVerse" type="text" formControlName="favoriteVerse" placeholder="e.g. Psalm 23" />
+          </div>
+        </div>
+      </form>
+
+      <div *ngIf="feedback" class="feedback" [class.success]="feedback.type === 'success'" [class.error]="feedback.type === 'error'">
+        <ion-icon [name]="feedback.type === 'success' ? 'checkmark-circle-outline' : 'alert-circle-outline'"></ion-icon>
+        <span>{{ feedback.message }}</span>
+      </div>
+    </section>
+
+    <section class="profile-panel secondary">
+      <header class="panel-head compact">
+        <div>
+          <h3>Account health</h3>
+          <p>Security status and verification details.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <div class="health-row">
+          <div class="health-icon verified" *ngIf="current.emailVerified; else unverified">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+          </div>
+          <ng-template #unverified>
+            <div class="health-icon alert">
+              <ion-icon name="shield-half-outline"></ion-icon>
+            </div>
+          </ng-template>
+          <div>
+            <p class="health-title">Email verification</p>
+            <p class="health-copy" *ngIf="current.emailVerified">Your email is verified.</p>
+            <p class="health-copy" *ngIf="!current.emailVerified">Verifying your email keeps your account safe.</p>
+          </div>
+          <button *ngIf="!current.emailVerified" class="surface-button subtle" (click)="resendVerificationEmail()" [disabled]="isUploading">
+            Resend link
+          </button>
+        </div>
+
+        <div class="health-row">
+          <div class="health-icon neutral">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+          </div>
+          <div>
+            <p class="health-title">Password</p>
+            <p class="health-copy">Last changed {{ current.updatedAt ? (current.updatedAt | date:'longDate') : 'recently' }}</p>
+          </div>
+          <button class="surface-button subtle" [routerLink]="['/auth']">Update</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-panel secondary">
+      <header class="panel-head compact">
+        <div>
+          <h3>Reading insights</h3>
+          <p>Keep track of your rhythm.</p>
+        </div>
+      </header>
+      <div class="panel-body stats-grid">
+        <div class="insight-card">
+          <p class="insight-label">Last reading</p>
+          <h4>{{ current.lastReadingAt ? (current.lastReadingAt | date:'mediumDate') : 'Not recorded' }}</h4>
+        </div>
+        <div class="insight-card">
+          <p class="insight-label">Reminder</p>
+          <h4>{{ current.remindersEnabled ? 'Enabled' : 'Not set' }}</h4>
+        </div>
+        <div class="insight-card">
+          <p class="insight-label">Goal progress</p>
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="Math.min(100, (current.readingStreak || 0) * 5)"></div>
+          </div>
+          <span class="progress-caption">{{ current.readingStreak || 0 }} day streak</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="profile-empty" *ngIf="!user">
+  <div class="empty-card">
+    <ion-icon name="person-circle-outline"></ion-icon>
+    <h2>Sign in to view your profile</h2>
+    <p>Your personalized reading stats and settings will appear here once you’re signed in.</p>
+    <a routerLink="/auth" class="surface-button">
+      <ion-icon name="log-in-outline"></ion-icon>
+      Go to sign in
+    </a>
+  </div>
+</section>

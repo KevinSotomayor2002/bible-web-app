@@ -1,0 +1,18 @@
+<div class="orthodox-app" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <div class="orthodox-header">
+    <div class="orthodox-nav">
+      <h1 class="orthodox-title">Orthodox</h1>
+      <nav class="orthodox-nav-links">
+        <a routerLink="/orthodox" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+        <a routerLink="/orthodox/scripture" routerLinkActive="active">Scripture</a>
+        <a routerLink="/orthodox/saints" routerLinkActive="active">Saints</a>
+        <a routerLink="/orthodox/calendar" routerLinkActive="active">Calendar</a>
+        <a routerLink="/orthodox/prayers" routerLinkActive="active">Prayers</a>
+      </nav>
+    </div>
+  </div>
+  
+  <div class="orthodox-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

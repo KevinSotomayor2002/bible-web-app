@@ -1,0 +1,126 @@
+/* Orthodox App Container */
+.orthodox-app {
+  flex: 1;
+  width: 100%;
+  background: var(--orthodox-parchment);
+  font-family: 'Noto Serif', 'Gentium Plus', serif;
+  color: var(--orthodox-text-primary);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+
+/* Orthodox Header */
+.orthodox-header {
+  background: var(--orthodox-deep-blue);
+  color: var(--orthodox-off-white);
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--orthodox-byzantine-gold);
+  position: relative;
+  width: 100%;
+  margin: 0;
+  z-index: 2;
+}
+
+.orthodox-nav {
+  width: 100%;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.orthodox-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--orthodox-byzantine-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-variant: small-caps;
+}
+
+/* Navigation Links */
+.orthodox-nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.orthodox-nav-links a {
+  color: var(--orthodox-off-white);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all 200ms ease-in-out;
+  position: relative;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.orthodox-nav-links a:hover {
+  background: rgba(200, 157, 41, 0.1);
+  color: var(--orthodox-byzantine-gold);
+}
+
+.orthodox-nav-links a.active {
+  background: var(--orthodox-byzantine-gold);
+  color: var(--orthodox-deep-blue);
+  font-weight: 600;
+}
+
+/* Orthodox Content Area */
+.orthodox-content {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  overflow-y: auto;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+  
+  .orthodox-nav {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding: 0 1rem;
+  }
+  
+  .orthodox-nav-links {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .orthodox-nav-links a {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .orthodox-title {
+    font-size: 1.5rem;
+  }
+  
+  .orthodox-content {
+    padding: 1rem;
+  }
+  
+  .orthodox-header {
+    padding: 0.75rem 0;
+  }
+}
+
+

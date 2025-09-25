@@ -1,0 +1,324 @@
+<div class="bible-reader responsive-container" [attr.data-font-size]="fontSize" [attr.data-theme]="theme" [class.modal-open]="isAnyModalOpen" [class.font-resizing]="isFontResizing">
+  <!-- Header with navigation controls -->
+  <div class="reader-header" role="navigation" aria-label="Bible navigation">
+    <div class="header-content responsive-container">
+      <!-- Book and Chapter selector -->
+      <div class="book-chapter-selector">
+        <ion-button
+          fill="clear"
+          class="book-button"
+          (click)="openBookSelector()"
+          aria-label="Select book"
+          title="Press 'b' to open book selector">
+          <span class="book-name">{{ selectedBook || 'Select Book' }}</span>
+          <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+        </ion-button>
+        
+        <!-- Chapter selector button -->
+        <ion-button
+          *ngIf="selectedBook"
+          fill="clear"
+          class="chapter-button"
+          (click)="openChapterSelector()"
+          aria-label="Select chapter"
+          title="Select chapter">
+          <span>Chapter {{ selectedChapter }}</span>
+          <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+        </ion-button>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="header-actions">
+        
+        
+        <!-- Translation selector -->
+        <ion-button
+          fill="clear"
+          class="translation-button"
+          (click)="openTranslationSelector()"
+          aria-label="Translation selector"
+          title="Press 't' to change translation">
+          <span class="translation-code">{{ selectedVersion }}</span>
+          <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verse of the Day Section -->
+  <div class="verse-of-day" *ngIf="!selectedBook && currentVerse" role="article" aria-label="Verse of the day">
+    <div class="verse-header">
+      <ion-icon name="star" class="verse-icon" aria-hidden="true"></ion-icon>
+      <span class="verse-label">Verse of the Day</span>
+    </div>
+    <div class="verse-content">
+      <p class="verse-text">{{ currentVerse.verse }}</p>
+      <p class="verse-reference">{{ currentVerse.reference }}</p>
+    </div>
+  </div>
+  
+
+  <!-- Main content area -->
+  <div class="content-area" role="main">
+    <!-- Loading state -->
+    <div class="loading-container" *ngIf="loading" role="status" aria-live="polite">
+      <ion-spinner aria-label="Loading"></ion-spinner>
+      <p>{{ selectedBook && selectedChapter ? 'Loading verses...' : 'Loading...' }}</p>
+    </div>
+
+    <!-- Error state -->
+    <div class="error-container" *ngIf="error && !loading" role="alert">
+      <ion-icon name="alert-circle" color="danger" aria-hidden="true"></ion-icon>
+      <p>{{ error }}</p>
+      <ion-button fill="outline" (click)="retry()">Try Again</ion-button>
+    </div>
+
+    <!-- Welcome state when no book selected -->
+    <div class="welcome-state" *ngIf="!selectedBook && !loading && !error">
+      <div class="welcome-content">
+        <ion-icon name="book" class="welcome-icon"></ion-icon>
+        <h2>Read the Bible</h2>
+        <p>Choose a book to start reading</p>
+        <ion-button fill="outline" (click)="openBookSelector()">
+          <ion-icon name="library" slot="start"></ion-icon>
+          Browse Books
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Chapter content -->
+    <div class="chapter-content" *ngIf="selectedBook && verses.length > 0 && !loading">
+      <div class="chapter-header">
+        <h1>{{ selectedBook }} {{ selectedChapter }}</h1>
+      </div>
+      
+      <!-- Font size controls - floating top right -->
+      <div class="font-controls">
+        <ion-button fill="clear" size="small" (click)="toggleFontSize()" aria-label="Font size">
+          <span class="font-text">aA</span>
+        </ion-button>
+      </div>
+      
+      <div class="verses-container responsive-container" role="article" (click)="clearVerseSelection()">
+        <div
+          class="verse"
+          *ngFor="let verse of verses"
+          [attr.data-verse]="verse.number"
+          [class.highlighted]="isHighlighted(verse.number)"
+          [class.selected]="selectedVerse === verse.number"
+          (click)="selectVerse(verse.number); $event.stopPropagation()"
+          role="text">
+          
+          <!-- Verse number -->
+          <span
+            class="verse-number"
+            *ngIf="showVerseNumbers">
+            {{ verse.number }}
+          </span>
+          
+          <!-- Verse text -->
+          <span class="verse-text" [class.words-of-jesus]="verse.words_of_jesus">{{ verse.text }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Side navigation arrows -->
+    <div class="side-nav-left" 
+         *ngIf="selectedBook && verses.length > 0 && !loading && selectedChapter > 1 && !isSidebarOpen && showNavArrows"
+         [class.bottom-bar-visible]="showBottomBar && selectedVerse">
+      <ion-button fill="clear" (click)="previousChapter()" class="nav-arrow-btn" aria-label="Previous chapter">
+        <ion-icon name="chevron-back"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <div class="side-nav-right" 
+         *ngIf="selectedBook && verses.length > 0 && !loading && selectedChapter < getMaxChapters() && !isSidebarOpen && showNavArrows"
+         [class.bottom-bar-visible]="showBottomBar && selectedVerse">
+      <ion-button fill="clear" (click)="nextChapter()" class="nav-arrow-btn" aria-label="Next chapter">
+        <ion-icon name="chevron-forward"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <!-- Bottom navigation bar - only show when verse is selected -->
+    <div class="bottom-nav show" 
+         [class.menu-open]="isSidebarOpen" 
+         [class.dark-theme]="theme === 'dark'"
+         [class.light-theme]="theme === 'light'"
+         [style.background-color]="theme === 'dark' ? '#1a1a1a !important' : 'rgba(255, 255, 255, 0.95) !important'"
+         [style.color]="theme === 'dark' ? '#ffffff !important' : '#333333 !important'"
+         [attr.data-theme-debug]="theme"
+         *ngIf="showBottomBar && selectedVerse">
+      <!-- Verse actions bar -->
+      <div class="verse-actions-bar">
+        <ion-button fill="clear" (click)="toggleHighlight(selectedVerse!)" class="action-btn"
+                    [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">
+          <ion-icon name="color-fill" [style.color]="theme === 'dark' ? '#ffffff' : '#333333'"></ion-icon>
+          <span [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">Highlight</span>
+        </ion-button>
+        
+        <ion-button fill="clear" (click)="saveVerse(selectedVerse!)" class="action-btn"
+                    [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">
+          <ion-icon name="bookmark" [style.color]="theme === 'dark' ? '#ffffff' : '#333333'"></ion-icon>
+          <span [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">Save</span>
+        </ion-button>
+        
+        <ion-button fill="clear" (click)="copyVerse(selectedVerse!)" class="action-btn"
+                    [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">
+          <ion-icon name="copy" [style.color]="theme === 'dark' ? '#ffffff' : '#333333'"></ion-icon>
+          <span [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">Copy</span>
+        </ion-button>
+        
+        <ion-button fill="clear" (click)="shareVerse(selectedVerse!)" class="action-btn"
+                    [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">
+          <ion-icon name="share" [style.color]="theme === 'dark' ? '#ffffff' : '#333333'"></ion-icon>
+          <span [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">Share</span>
+        </ion-button>
+        
+        <ion-button fill="clear" (click)="askAI(selectedVerse!)" class="action-btn ai-btn"
+                    [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">
+          <ion-icon name="sparkles" [style.color]="theme === 'dark' ? '#ffffff' : '#333333'"></ion-icon>
+          <span [style.color]="theme === 'dark' ? '#ffffff' : '#333333'">Ask AI</span>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book selector modal -->
+  <div class="modal-overlay" *ngIf="showBookSelector" (click)="closeBookSelector()" role="dialog" aria-modal="true" aria-labelledby="book-selector-title">
+    <div class="book-selector-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="book-selector-title">Select Book</h3>
+        <ion-button fill="clear" (click)="closeBookSelector()" aria-label="Close">
+          <ion-icon name="close" aria-hidden="true"></ion-icon>
+        </ion-button>
+      </div>
+      
+      <div class="testament-tabs">
+        <button class="tab-button" 
+                [class.active]="activeTestament === 'Old'" 
+                (click)="activeTestament = 'Old'">
+          Old Testament
+        </button>
+        <button class="tab-button" 
+                [class.active]="activeTestament === 'New'" 
+                (click)="activeTestament = 'New'">
+          New Testament
+        </button>
+      </div>
+
+      <div class="books-grid">
+        <button class="book-item" 
+                *ngFor="let book of getTestamentBooks(activeTestament)" 
+                (click)="selectBook(book.name)"
+                [class.selected]="selectedBook === book.name">
+          <span class="book-name">{{ book.name }}</span>
+          <span class="chapters-count">{{ book.chapters }} chapters</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Translation selector modal -->
+  <div class="modal-overlay" *ngIf="showTranslationSelector" (click)="closeTranslationSelector()">
+    <div class="translation-selector-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Bible Translation</h3>
+        <ion-button fill="clear" (click)="closeTranslationSelector()">
+          <ion-icon name="close"></ion-icon>
+        </ion-button>
+      </div>
+      
+      <div class="translations-list">
+        <button class="translation-item" 
+                *ngFor="let version of bibleVersions" 
+                (click)="selectTranslation(version.code)"
+                [class.selected]="selectedVersion === version.code">
+          <div class="translation-info">
+            <span class="translation-code">{{ version.code }}</span>
+            <span class="translation-name">{{ version.name }}</span>
+          </div>
+          <ion-icon name="checkmark" *ngIf="selectedVersion === version.code"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter selector (appears when book is selected) -->
+  <div class="modal-overlay" *ngIf="showChapterSelector" (click)="closeChapterSelector()">
+    <div class="chapter-selector-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ selectedBook }} - Select Chapter</h3>
+        <ion-button fill="clear" (click)="closeChapterSelector()">
+          <ion-icon name="close"></ion-icon>
+        </ion-button>
+      </div>
+      
+      <div class="chapters-grid">
+        <button class="chapter-item" 
+                *ngFor="let chapter of getChapterNumbers()" 
+                (click)="selectChapter(chapter)"
+                [class.selected]="selectedChapter === chapter">
+          {{ chapter }}
+        </button>
+      </div>
+    </div>
+    <!-- Search Modal -->
+    <div class="modal-overlay" *ngIf="showSearchModal" (click)="closeSearch()" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search-modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="search-title">Search in Chapter</h3>
+          <ion-button fill="clear" (click)="closeSearch()" aria-label="Close">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </div>
+        
+        <div class="search-content">
+          <ion-searchbar
+            #searchInput
+            [(ngModel)]="searchQuery"
+            (ionChange)="onSearchChange($event.target.value)"
+            placeholder="Search for words or phrases..."
+            aria-label="Search input">
+          </ion-searchbar>
+          
+          <div class="search-results" *ngIf="searchResults.length > 0">
+            <p class="results-count">{{ searchResults.length }} results found</p>
+            <div
+              class="search-result-item"
+              *ngFor="let result of searchResults"
+              (click)="highlightSearchResult(result.number)">
+              <span class="result-verse-number">Verse {{ result.number }}</span>
+              <span class="result-text">{{ result.text | slice:0:100 }}...</span>
+            </div>
+          </div>
+          
+          <div class="no-results" *ngIf="searchQuery && searchResults.length === 0">
+            <ion-icon name="search-outline"></ion-icon>
+            <p>No results found for "{{ searchQuery }}"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+   
+    
+        
+          
+          
+    
+    <!-- Keyboard Shortcuts Help -->
+    <div class="shortcuts-help" *ngIf="showKeyboardHelp">
+      <h4>Keyboard Shortcuts</h4>
+      <ul>
+        <li><kbd>→</kbd> or <kbd>n</kbd> - Next chapter</li>
+        <li><kbd>←</kbd> or <kbd>p</kbd> - Previous chapter</li>
+        <li><kbd>/</kbd> or <kbd>Ctrl+F</kbd> - Search</li>
+        <li><kbd>b</kbd> - Open book selector</li>
+        <li><kbd>t</kbd> - Open translation selector</li>
+        <li><kbd>+</kbd> - Increase font size</li>
+        <li><kbd>-</kbd> - Decrease font size</li>
+        <li><kbd>Esc</kbd> - Close modals</li>
+      </ul>
+    </div>
+  </div>
+</div>
